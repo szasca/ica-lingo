@@ -1,319 +1,727 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ICA LINGO — Akademi Belajar Bahasa Jepang JLPT N5–N1</title>
-<meta name="description" content="Belajar bahasa Jepang dari dasar hingga JLPT N1. Materi, kosakata, tata bahasa, latihan menulis kana, listening dan simulasi ujian gratis.">
-<meta name="theme-color" content="#fffaf5">
-<meta property="og:title" content="ICA LINGO — Akademi Bahasa Jepang">
-<meta property="og:description" content="Belajar Jepang dari N5 sampai N1 secara gratis.">
-<meta name="robots" content="index,follow">
+<title>ICA LINGO Japanese Academy</title>
+
 <style>
-:root{--ink:#292b35;--muted:#747787;--orange:#ef8754;--peach:#fff0e6;--cream:#fffaf5;--purple:#7565a8;--lav:#f1edfb;--green:#4c9878;--line:#eee7e2;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.logo{font-weight:900;letter-spacing:.5px;font-size:22px;color:#bd5c32}.logo span{color:var(--purple)}
-nav{display:flex;gap:8px;flex-wrap:wrap}nav button,.btn{border:0;border-radius:12px;padding:10px 15px;background:#f6f2ef;color:var(--ink);font-weight:700;cursor:pointer}nav button.active,.btn.primary{background:var(--orange);color:white}
-main{max-width:1120px;margin:auto;padding:28px 20px 60px}.hero{background:linear-gradient(120deg,#fff0e4,#f1edfb);border-radius:26px;padding:35px;display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center}.eyebrow{color:#b85f35;font-weight:800;font-size:13px;letter-spacing:1.5px}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.05;margin:10px 0}.hero p{color:#686675;line-height:1.7;max-width:560px}.mascot{font-size:100px;text-align:center;background:#fff8;border-radius:22px;padding:15px}.section{margin-top:30px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}.section-head h2{margin:0;font-size:25px}.section-head p{margin:5px 0 0;color:var(--muted)}.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.level{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;cursor:pointer;transition:.15s}.level:hover,.level.selected{border-color:var(--orange);box-shadow:0 5px 18px #ef875422;transform:translateY(-2px)}.level strong{font-size:22px;display:block}.level small{color:var(--muted)}.progress{height:7px;background:#eee;border-radius:10px;margin-top:14px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green);width:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}.card h3{margin:8px 0}.card p{color:var(--muted);line-height:1.6}.tag{display:inline-block;background:var(--lav);color:var(--purple);font-size:12px;font-weight:800;padding:6px 9px;border-radius:9px}.lesson-area,.exam-area,.writing-area{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:16px}.lesson-area h3{margin-top:0}.jp{font-size:30px;color:#bd5c32;font-weight:800}.example{background:var(--peach);padding:14px;border-radius:12px;margin:10px 0}.quiz-options{display:grid;gap:10px;margin:15px 0}.quiz-options button{text-align:left;padding:13px;border:1px solid var(--line);border-radius:12px;background:white;cursor:pointer}.quiz-options button:hover{border-color:var(--purple)}.quiz-options button.correct{background:#e6f5ed;border-color:var(--green)}.quiz-options button.wrong{background:#fff0ef;border-color:#d66}.feedback{font-weight:700;margin:10px 0}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.canvas-wrap{background:#fffaf5;border:2px dashed #dfcfc3;border-radius:15px;overflow:hidden}canvas{display:block;width:100%;height:260px;touch-action:none}.exam-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.timer{font-size:20px;font-weight:900;color:#bd5c32}.question{font-size:22px;font-weight:800}.footer{text-align:center;color:var(--muted);font-size:13px;padding:25px}.hidden{display:none}
-@media(max-width:760px){header{align-items:flex-start;flex-direction:column}.hero{grid-template-columns:1fr;padding:25px}.mascot{font-size:70px}.levels{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}}
+:root {
+  --purple:#5145cd;
+  --pink:#ec4899;
+  --bg:#f6f5ff;
+  --dark:#202044;
+  --white:#ffffff;
+  --gray:#77778c;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--dark);
+}
+
+header {
+  background:linear-gradient(120deg,#28205e,#5145cd,#a855f7);
+  color:white;
+  padding:25px;
+}
+
+header h1 {margin:0;font-size:28px}
+header p {color:#ddd6fe}
+
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:20px;
+}
+
+button {
+  padding:11px 16px;
+  border:0;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:bold;
+  background:#e9e7ff;
+  color:#3730a3;
+}
+
+button:hover {opacity:.85}
+button.active,button.primary {
+  background:var(--pink);
+  color:white;
+}
+
+main {
+  max-width:1150px;
+  margin:25px auto;
+  padding:0 15px;
+}
+
+.panel {
+  background:white;
+  padding:25px;
+  border-radius:18px;
+  margin-bottom:20px;
+  box-shadow:0 5px 20px #33333308;
+}
+
+.hero {
+  background:linear-gradient(130deg,#e9e7ff,#fce7f3);
+  padding:35px;
+  border-radius:20px;
+}
+
+.hero h2 {font-size:35px}
+.hero p {line-height:1.8;color:#555}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+
+.card {
+  padding:20px;
+  background:white;
+  border-radius:15px;
+  border:1px solid #eee;
+}
+
+.card h3 {color:var(--purple)}
+
+.badge {
+  display:inline-block;
+  background:#fce7f3;
+  color:#9d174d;
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin:15px 0;
+}
+
+th,td {
+  border:1px solid #ddd;
+  padding:12px;
+  text-align:center;
+}
+
+th {background:#e9e7ff}
+
+.char {font-size:27px}
+.romaji {font-size:13px;color:#777}
+
+.tablewrap {overflow-x:auto}
+
+input,textarea,select {
+  padding:12px;
+  border:1px solid #ccc;
+  border-radius:10px;
+  width:100%;
+  margin:8px 0;
+  font:inherit;
+}
+
+textarea {min-height:120px}
+
+.question {
+  padding:17px;
+  background:#f8f7ff;
+  border-radius:12px;
+  margin:12px 0;
+}
+
+label {
+  display:block;
+  padding:7px;
+  cursor:pointer;
+}
+
+label input {width:auto}
+
+.result {
+  background:#e9e7ff;
+  padding:15px;
+  border-radius:12px;
+  margin-top:15px;
+}
+
+.hidden {display:none}
+
+footer {
+  text-align:center;
+  padding:30px;
+  color:#777;
+}
+
+@media(max-width:600px) {
+  header h1 {font-size:22px}
+  .hero {padding:20px}
+  .hero h2 {font-size:27px}
+  .panel {padding:17px}
+}
 </style>
 </head>
+
 <body>
-<header><div class="logo">ICA <span>LINGO</span> <small style="font-size:11px;color:#777">日本語アカデミー</small></div>
-<nav><button class="active" data-view="home">Beranda</button><button data-view="roadmap">Kurikulum N5–N1</button><button data-view="learn">Modul Belajar</button><button data-view="write">Latihan Huruf</button><button data-view="listen">Listening</button><button data-view="n5plus">Materi N5+</button><button data-view="exam">Simulasi JLPT</button></nav></header>
+
+<header>
+<h1>ICA LINGO 🇯🇵</h1>
+<p>Japanese Learning Academy | JLPT N5 – N1</p>
+
+<nav>
+<button onclick="page('home',this)" class="active">Beranda</button>
+<button onclick="page('hiragana',this)">Hiragana</button>
+<button onclick="page('katakana',this)">Katakana</button>
+<button onclick="page('kanji',this)">Kanji</button>
+<button onclick="page('vocab',this)">Kosakata</button>
+<button onclick="page('grammar',this)">Grammar</button>
+<button onclick="page('reading',this)">Reading</button>
+<button onclick="page('listening',this)">Listening</button>
+<button onclick="page('writing',this)">Writing</button>
+<button onclick="page('quiz',this)">Kuis</button>
+<button onclick="page('exam',this)">Simulasi JLPT</button>
+</nav>
+</header>
+
 <main>
-<section id="home" class="view">
-<div class="hero"><div><div class="eyebrow">JAPANESE LEARNING ACADEMY</div><h1>Belajar Jepang.<br><span style="color:var(--purple)">Buka duniamu.</span></h1><p>Mulai dari huruf pertama sampai persiapan JLPT N1. Belajar bertahap, latihan, tulis huruf, dan uji kemampuanmu di ICA LINGO.</p><button class="btn primary" onclick="showView('learn')">Mulai belajar →</button></div><div class="mascot">🦊📚<br><span style="font-size:20px;font-weight:800;color:#bd5c32">いっしょに学ぼう！</span><br><small style="font-size:14px;color:#777">Belajar bersama Ica</small></div></div>
-<div class="section"><div class="section-head"><div><h2>Pilih level belajarmu</h2><p>Lima level dari pemula hingga mahir.</p></div></div><div class="levels" id="levelCards"></div></div>
-<div class="section"><div class="section-head"><div><h2>Fitur belajar</h2><p>Semua yang kamu butuhkan dalam satu tempat.</p></div></div><div class="cards">
-<div class="card"><span class="tag">MODUL</span><h3>📖 Materi bertahap</h3><p>Penjelasan bahasa Indonesia, kosakata, tata bahasa, contoh kalimat, dan latihan.</p></div>
-<div class="card"><span class="tag">MENULIS</span><h3>✍️ Latihan huruf</h3><p>Belajar Hiragana, Katakana, dan Kanji dengan area latihan menulis langsung.</p></div>
-<div class="card"><span class="tag">UJIAN</span><h3>🎯 Simulasi JLPT</h3><p>Kerjakan soal pilihan ganda, cek hasil, dan pelajari pembahasannya.</p></div></div></div>
-</section>
-<section id="roadmap" class="view hidden">
-<div class="section-head"><div><span class="tag">KURIKULUM ICA LINGO</span><h2>Jalur belajar JLPT N5 sampai N1</h2><p>Materi inti per level, target kemampuan, dan contoh pola. Pilih level untuk mulai belajar secara bertahap.</p></div></div>
-<div class="levels">
-<div class="level" onclick="renderRoadmap('N5')"><strong>N5</strong><small>Pemula dasar</small></div><div class="level" onclick="renderRoadmap('N4')"><strong>N4</strong><small>Pemula lanjut</small></div><div class="level" onclick="renderRoadmap('N3')"><strong>N3</strong><small>Menengah</small></div><div class="level" onclick="renderRoadmap('N2')"><strong>N2</strong><small>Menengah atas</small></div><div class="level" onclick="renderRoadmap('N1')"><strong>N1</strong><small>Mahir</small></div>
-</div><div id="roadmapContent" class="lesson-area"><h3>Pilih level di atas</h3><p>Setiap level memuat fokus grammar, kosakata/kanji, bacaan, dan target praktik.</p></div>
-<div class="lesson-area"><h3>Catatan penggunaan</h3><p>ICA LINGO adalah media belajar mandiri gratis dengan materi dan soal latihan orisinal. Simulasi bukan soal resmi JLPT dan hasilnya tidak memprediksi kelulusan ujian resmi. Untuk persiapan lengkap, kombinasikan latihan ini dengan buku teks, audio autentik, dan tes resmi/sample dari penyelenggara JLPT.</p></div></section>
 
-<section id="learn" class="view hidden"><div class="section-head"><div><h2>Modul Pembelajaran</h2><p id="levelDesc">Pilih level dan mulai modul.</p></div><select id="levelSelect" class="btn"><option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option></select></div><div class="cards" id="moduleCards"></div><div id="lessonContent" class="lesson-area hidden"></div></section>
-<section id="write" class="view hidden"><div class="section-head"><div><h2>Studio Latihan Huruf</h2><p>Contoh huruf dan ruang latihan menulis dengan jari atau mouse.</p></div></div><div class="writing-area"><label for="charSelect"><b>Pilih huruf:</b></label> <select id="charSelect" class="btn"></select><div class="jp" id="charBig" style="font-size:58px;margin:18px 0"></div><p id="charInfo"></p>
-<div class="cards" style="grid-template-columns:repeat(3,1fr);margin:12px 0">
-<div class="card"><b>Hiragana</b><p>あ い う え お<br>か き く け こ<br>さ し す せ そ<br>た ち つ て と<br>な に ぬ ね の<br>は ひ ふ へ ほ<br>ま み む め も<br>や ゆ よ<br>ら り る れ ろ<br>わ を ん</p></div>
-<div class="card"><b>Katakana</b><p>ア イ ウ エ オ<br>カ キ ク ケ コ<br>サ シ ス セ ソ<br>タ チ ツ テ ト<br>ナ ニ ヌ ネ ノ<br>ハ ヒ フ ヘ ホ<br>マ ミ ム メ モ<br>ヤ ユ ヨ<br>ラ リ ル レ ロ<br>ワ ヲ ン</p></div>
-<div class="card"><b>Tips membaca</b><p>し = shi · ち = chi · つ = tsu<br>ふ = fu · じ = ji<br>を biasanya dibaca o sebagai partikel.<br>Vokal panjang dan konsonan ganda perlu latihan khusus.</p></div>
+<section id="home" class="content">
+<div class="hero">
+<span class="badge">JAPANESE ACADEMY</span>
+<h2>Belajar Bahasa Jepang<br>Mulai dari Nol!</h2>
+<p>
+Pelajari bahasa Jepang secara bertahap dari N5 sampai N1.
+Mulai dari huruf, kosakata, tata bahasa, membaca,
+mendengar, menulis hingga simulasi ujian JLPT.
+</p>
+<button class="primary" onclick="page('hiragana')">
+Mulai Belajar →
+</button>
 </div>
-<div class="toolbar"><button class="btn" id="kanaQuizBtn">Latihan tebak bunyi kana</button><span id="kanaQuiz" class="tag"></span><button class="btn" id="nextKanaQuiz">Soal berikutnya</button></div>
-<div class="canvas-wrap"><canvas id="drawCanvas" width="900" height="400"></canvas></div><div class="toolbar"><button class="btn primary" id="clearCanvas">Hapus tulisan</button><button class="btn" id="showGuide">Tampilkan panduan</button><span id="guideText" class="tag hidden">Perhatikan arah goresan dan tulis perlahan.</span></div><p><b>Tips:</b> Untuk menulis di HP, gunakan jari di area kotak. Latihan ini membantu bentuk huruf; urutan goresan dipelajari melalui panduan materi.</p></div></section>
-<section id="listen" class="view hidden"><div class="section-head"><div><h2>Listening & Pelafalan</h2><p>Tekan tombol untuk mendengarkan contoh. Audio memakai fitur suara browser jika tersedia.</p></div></div><div class="cards"><div class="card"><span class="tag">SALAM</span><h3>こんにちは</h3><p>Konnichiwa — Halo / selamat siang</p><button class="btn primary" onclick="speakJP('こんにちは')">▶ Dengarkan</button></div><div class="card"><span class="tag">PERKENALAN</span><h3>はじめまして</h3><p>Hajimemashite — Salam kenal</p><button class="btn primary" onclick="speakJP('はじめまして')">▶ Dengarkan</button></div><div class="card"><span class="tag">KALIMAT</span><h3>日本語を勉強します</h3><p>Nihongo o benkyou shimasu — Saya belajar bahasa Jepang</p><button class="btn primary" onclick="speakJP('日本語を勉強します')">▶ Dengarkan</button></div></div><p class="tag">Catatan: suara bergantung pada voice Jepang yang terpasang di browser/perangkat.</p></section>
-<section id="n5plus" class="view hidden">
-<div class="section-head"><div><span class="tag">ICA LINGO • N5 STUDY PATH</span><h2>Materi N5 Lebih Lengkap</h2><p>Belajar kosakata, partikel, kata kerja, kata sifat, pola kalimat, membaca, dan percakapan.</p></div></div>
-<div class="cards">
-<article class="card"><span class="tag">01 • KOSAKATA</span><h3>Waktu & aktivitas</h3><p><b>今日（きょう）</b> hari ini · <b>明日（あした）</b> besok · <b>昨日（きのう）</b> kemarin · <b>毎朝（まいあさ）</b> setiap pagi · <b>働きます</b> bekerja · <b>休みます</b> beristirahat</p><div class="example">毎朝、六時に起きます。<br><small>Saya bangun pukul enam setiap pagi.</small></div><button class="btn" onclick="speakJP('毎朝、六時に起きます')">▶ Dengarkan</button></article>
-<article class="card"><span class="tag">02 • PARTIKEL</span><h3>は・が・を・に・で・へ・と・も</h3><p><b>は</b> topik · <b>が</b> subjek/penekanan · <b>を</b> objek · <b>に</b> waktu/tujuan · <b>で</b> tempat aktivitas/alat · <b>へ</b> arah · <b>と</b> bersama/dan · <b>も</b> juga</p><div class="example">学校で日本語を勉強します。<br><small>Belajar bahasa Jepang di sekolah.</small></div></article>
-<article class="card"><span class="tag">03 • KATA KERJA</span><h3>ます・ません・ました・ませんでした</h3><p>行きます pergi · 行きません tidak pergi · 行きました sudah pergi · 行きませんでした tidak pergi (lampau).</p><div class="example">昨日、仕事をしました。<br><small>Kemarin saya bekerja.</small></div></article>
-<article class="card"><span class="tag">04 • KATA SIFAT</span><h3>い-adjective & な-adjective</h3><p>おいしい enak → おいしくない tidak enak → おいしかった dulu enak. しずか tenang → しずかじゃありません tidak tenang.</p><div class="example">この町は静かです。<br><small>Kota ini tenang.</small></div></article>
-<article class="card"><span class="tag">05 • POLA KALIMAT</span><h3>～たいです & ～てください</h3><p><b>～たいです</b> ingin melakukan sesuatu. <b>～てください</b> permintaan sopan “tolong lakukan”.</p><div class="example">日本へ行きたいです。<br><small>Saya ingin pergi ke Jepang.</small><br>ゆっくり話してください。<br><small>Tolong bicara pelan-pelan.</small></div></article>
-<article class="card"><span class="tag">06 • PENUNJUK</span><h3>これ・それ・あれ・どれ</h3><p>これ ini dekat pembicara · それ itu dekat lawan bicara · あれ itu jauh · どれ yang mana. Untuk kata benda: この本、 その本、あの本、どの本.</p><div class="example">これは何ですか。<br><small>Ini apa?</small></div></article>
-<article class="card"><span class="tag">07 • BENTUK て</span><h3>Penggunaan dasar ～て</h3><p>～てください meminta seseorang melakukan sesuatu. ～ています dapat menyatakan aktivitas sedang berlangsung atau keadaan berlanjut.</p><div class="example">今、ご飯を食べています。<br><small>Sekarang saya sedang makan.</small></div></article>
-<article class="card"><span class="tag">08 • MEMBACA</span><h3>Latihan bacaan pendek</h3><div class="example">わたしはアニです。インドネシア人です。毎日、日本語を勉強します。朝は仕事をして、夜は日本語の本を読みます。日曜日は友だちと買い物に行きます。</div><p><b>Makna:</b> Saya Ani, orang Indonesia. Setiap hari belajar bahasa Jepang. Pagi bekerja, malam membaca buku Jepang. Hari Minggu pergi berbelanja dengan teman.</p><p><b>Pertanyaan:</b> アニさんは日曜日に何をしますか。<br><small>Jawaban: 友だちと買い物に行きます。</small></p><button class="btn" onclick="speakJP('わたしはアニです。インドネシア人です。毎日、日本語を勉強します。')">▶ Dengarkan bacaan</button></article>
-<article class="card"><span class="tag">09 • SOPAN SANTUN</span><h3>Salam & frasa penting</h3><p>おはようございます selamat pagi · こんにちは halo/selamat siang · こんばんは selamat malam · すみません permisi/maaf · お願いします mohon · わかりました saya mengerti · わかりません saya tidak mengerti</p><div class="example">もう一度お願いします。<br><small>Tolong sekali lagi.</small></div><button class="btn" onclick="speakJP('もう一度お願いします')">▶ Dengarkan</button></article>
+
+<h2>Jalur Pembelajaran</h2>
+
+<div class="grid" id="levels"></div>
+
+<div class="panel">
+<h2>Progress Belajarmu</h2>
+<p id="progress">0 modul selesai</p>
+<progress id="bar" value="0" max="100" style="width:100%"></progress>
 </div>
-<div class="lesson-area"><h3>Checklist belajar N5</h3><p>Centang setelah menguasai. Status tersimpan di browser/perangkat ini.</p><div id="n5checklist"></div><p id="n5progress" class="tag">0/9 selesai</p></div>
-<div class="lesson-area"><h3>Latihan kilat N5</h3><p id="n5quickQ" class="jp">わたしは水___飲みます。</p><div class="quiz-options" id="n5quickOpts"></div><div id="n5quickFeedback" class="feedback"></div><button class="btn primary" onclick="nextN5Quick()">Soal berikutnya</button></div>
 </section>
 
-<section id="exam" class="view hidden"><div class="section-head"><div><h2>Simulasi Ujian JLPT</h2><p>Bank soal latihan orisinal bertambah. Bukan soal resmi JLPT atau prediksi skor kelulusan resmi.</p></div><select id="examLevel" class="btn"><option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option></select></div><div class="exam-area"><div class="exam-top"><div><span class="tag">PRACTICE TEST</span><p id="examProgress">Siap memulai?</p></div><div class="timer" id="timer">15:00</div></div><div id="examQuestion"><h3>Uji kemampuan bahasa Jepangmu</h3><p>Mulai simulasi mini. Pilih jawaban terbaik untuk setiap soal.</p><button class="btn primary" id="startExam">Mulai ujian</button></div><div id="examResult" class="hidden"></div></div></section>
-</main><div class="footer">ICA LINGO · Japanese Learning Academy · Materi belajar terus dikembangkan</div>
+<section id="hiragana" class="content hidden">
+<div class="panel">
+<h2>Tabel Hiragana</h2>
+<p>Hiragana digunakan untuk kata asli Jepang, partikel dan akhiran tata bahasa.</p>
+<div class="tablewrap">
+<table id="hira"></table>
+</div>
+<h3>Dakuten & Handakuten</h3>
+<div class="tablewrap">
+<table id="hira2"></table>
+</div>
+<h3>Kombinasi Yōon</h3>
+<div class="tablewrap">
+<table id="hira3"></table>
+</div>
+<button onclick="complete('Hiragana')">Tandai Selesai</button>
+</div>
+</section>
+
+<section id="katakana" class="content hidden">
+<div class="panel">
+<h2>Tabel Katakana</h2>
+<p>Katakana digunakan untuk kata serapan, nama asing dan penekanan.</p>
+<div class="tablewrap">
+<table id="kata"></table>
+</div>
+<h3>Dakuten & Handakuten</h3>
+<div class="tablewrap">
+<table id="kata2"></table>
+</div>
+<h3>Kombinasi Yōon</h3>
+<div class="tablewrap">
+<table id="kata3"></table>
+</div>
+<button onclick="complete('Katakana')">Tandai Selesai</button>
+</div>
+</section>
+
+<section id="kanji" class="content hidden">
+<div class="panel">
+<h2>Kanji N5–N1</h2>
+<p>Pilih level untuk menampilkan daftar pengantar kanji dan artinya.</p>
+<select id="kanjiLevel" onchange="showKanji()">
+<option>N5</option>
+<option>N4</option>
+<option>N3</option>
+<option>N2</option>
+<option>N1</option>
+</select>
+<div class="grid" id="kanjiGrid"></div>
+<button onclick="complete('Kanji')">Tandai Selesai</button>
+</div>
+</section>
+
+<section id="vocab" class="content hidden">
+<div class="panel">
+<h2>Kosakata Bahasa Jepang</h2>
+<select id="vocabLevel" onchange="showVocab()">
+<option>N5</option>
+<option>N4</option>
+<option>N3</option>
+<option>N2</option>
+<option>N1</option>
+</select>
+<div class="tablewrap">
+<table>
+<thead>
+<tr><th>日本語</th><th>Romaji</th><th>Arti</th></tr>
+</thead>
+<tbody id="vocabRows"></tbody>
+</table>
+</div>
+<button onclick="complete('Kosakata')">Tandai Selesai</button>
+</div>
+</section>
+
+<section id="grammar" class="content hidden">
+<div class="panel">
+<h2>Tata Bahasa Jepang</h2>
+<select id="grammarLevel" onchange="showGrammar()">
+<option>N5</option>
+<option>N4</option>
+<option>N3</option>
+<option>N2</option>
+<option>N1</option>
+</select>
+<div id="grammarRows"></div>
+<button onclick="complete('Grammar')">Tandai Selesai</button>
+</div>
+</section>
+
+<section id="reading" class="content hidden">
+<div class="panel">
+<h2>Reading Practice 読解</h2>
+<select id="readingLevel" onchange="showReading()">
+<option>N5</option>
+<option>N4</option>
+<option>N3</option>
+<option>N2</option>
+<option>N1</option>
+</select>
+<div id="readingText"></div>
+<div id="readingQuestion"></div>
+<button class="primary" onclick="checkReading()">Periksa Jawaban</button>
+<div class="result" id="readingResult"></div>
+</div>
+</section>
+
+<section id="listening" class="content hidden">
+<div class="panel">
+<h2>Listening Practice 聴解</h2>
+<p>Audio menggunakan suara bahasa Jepang dari browser.</p>
+<select id="listenLevel" onchange="showListening()">
+<option>N5</option>
+<option>N4</option>
+<option>N3</option>
+<option>N2</option>
+<option>N1</option>
+</select>
+<div id="listenText"></div>
+<button class="primary" onclick="playAudio()">▶ Putar Audio Jepang</button>
+<button onclick="playAudioSlow()">🐢 Putar Pelan</button>
+<div id="listenQuestion"></div>
+<button onclick="checkListening()">Periksa Jawaban</button>
+<div class="result" id="listenResult"></div>
+</div>
+</section>
+
+<section id="writing" class="content hidden">
+<div class="panel">
+<h2>Writing Practice 書く練習</h2>
+<select id="writeLevel" onchange="showWriting()">
+<option>N5</option>
+<option>N4</option>
+<option>N3</option>
+<option>N2</option>
+<option>N1</option>
+</select>
+<div id="writePrompt"></div>
+<textarea id="writeAnswer" placeholder="Tulis jawaban bahasa Jepang di sini..."></textarea>
+<button class="primary" onclick="checkWriting()">Periksa Latihan</button>
+<div class="result" id="writeResult"></div>
+</div>
+</section>
+
+<section id="quiz" class="content hidden">
+<div class="panel">
+<h2>Kuis Modul</h2>
+<select id="quizLevel" onchange="showQuiz()">
+<option>N5</option>
+<option>N4</option>
+<option>N3</option>
+<option>N2</option>
+<option>N1</option>
+</select>
+<div id="quizQuestions"></div>
+<button class="primary" onclick="gradeQuiz()">Periksa Jawaban</button>
+<div class="result" id="quizResult"></div>
+</div>
+</section>
+
+<section id="exam" class="content hidden">
+<div class="panel">
+<h2>Simulasi JLPT</h2>
+<p>Pilih level dan mulai latihan dengan timer.</p>
+<select id="examLevel">
+<option>N5</option>
+<option>N4</option>
+<option>N3</option>
+<option>N2</option>
+<option>N1</option>
+</select>
+<p id="timer">Waktu: 15:00</p>
+<button class="primary" onclick="startExam()">Mulai Ujian</button>
+<div id="examQuestions"></div>
+<button onclick="finishExam()">Selesaikan Ujian</button>
+<div class="result" id="examResult"></div>
+</div>
+</section>
+
+</main>
+
+<footer>
+ICA LINGO Japanese Academy<br>
+Belajar sedikit demi sedikit, setiap hari 🇯🇵
+</footer>
+
 <script>
-const levels={
-N5:{desc:"Pemula: fondasi membaca, mendengar, kosakata, dan tata bahasa sederhana.",mods:["Hiragana & Katakana","Salam dan perkenalan","Angka, waktu, dan tanggal","Partikel は・の・を・に","Kata kerja bentuk ます","Kata sifat い dan な","Kosakata kehidupan sehari-hari","Membaca & memahami kalimat dasar","Kalimat negatif dan lampau","Bertanya dengan か・何・どこ","Partikel で dan へ","Latihan membaca N5"]},
-N4:{desc:"Dasar lanjutan: percakapan, tata bahasa, dan teks pendek.",mods:["Kanji & kosakata N4","Bentuk biasa (普通形)","～と思います dan ～と言います","～ながら・～たり～たり","～たことがあります","～なければなりません","Membaca pengumuman & pesan","Percakapan situasi sehari-hari"]},
-N3:{desc:"Menengah: memahami teks dan percakapan yang lebih natural.",mods:["Kanji & kosakata N3","～ように・～ために","～そう・～らしい・～みたい","～ことにする・～ことになる","Ungkapan sebab dan kontras","Membaca artikel pendek","Menyimak percakapan natural","Strategi JLPT N3"]},
-N2:{desc:"Menengah atas: bahasa formal, bacaan panjang, dan konteks kerja.",mods:["Kanji & kosakata N2","Tata bahasa formal dan nuansa","～に違いない・～わけではない","～ものの・～にもかかわらず","Bahasa Jepang di tempat kerja","Membaca artikel dan opini","Menyimak berita dan diskusi","Strategi JLPT N2"]},
-N1:{desc:"Mahir: pemahaman mendalam, bacaan kompleks, dan ekspresi tingkat tinggi.",mods:["Kanji & kosakata N1","Nuansa tata bahasa lanjutan","Peribahasa dan ungkapan idiomatik","Bahasa tulis formal","Membaca esai dan editorial","Memahami argumen dan implikasi","Menyimak kuliah dan debat","Strategi JLPT N1"]}
+function page(id,btn){
+ document.querySelectorAll('.content').forEach(x=>x.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+}
+
+const levels=[
+['N5','Pemula','Hiragana, Katakana, kanji dasar, grammar dan percakapan.'],
+['N4','Dasar Lanjutan','Kalimat kompleks, kosakata dan percakapan sehari-hari.'],
+['N3','Menengah','Memahami bacaan dan percakapan yang lebih natural.'],
+['N2','Menengah Atas','Bahasa formal, teks panjang dan pemahaman berita.'],
+['N1','Mahir','Bahasa kompleks, nuansa makna dan bacaan tingkat lanjut.']
+];
+
+document.getElementById('levels').innerHTML=levels.map(x=>
+`<div class="card">
+<span class="badge">${x[0]}</span>
+<h3>${x[1]}</h3>
+<p>${x[2]}</p>
+<button onclick="page('grammar')">Pelajari</button>
+</div>`).join('');
+
+const hira=[
+['あ','い','う','え','お'],
+['か','き','く','け','こ'],
+['さ','し','す','せ','そ'],
+['た','ち','つ','て','と'],
+['な','に','ぬ','ね','の'],
+['は','ひ','ふ','へ','ほ'],
+['ま','み','む','め','も'],
+['や','','ゆ','','よ'],
+['ら','り','る','れ','ろ'],
+['わ','','','','を'],
+['ん','','','','']
+];
+
+const kata=[
+['ア','イ','ウ','エ','オ'],
+['カ','キ','ク','ケ','コ'],
+['サ','シ','ス','セ','ソ'],
+['タ','チ','ツ','テ','ト'],
+['ナ','ニ','ヌ','ネ','ノ'],
+['ハ','ヒ','フ','ヘ','ホ'],
+['マ','ミ','ム','メ','モ'],
+['ヤ','','ユ','','ヨ'],
+['ラ','リ','ル','レ','ロ'],
+['ワ','','','','ヲ'],
+['ン','','','','']
+];
+
+const rom=[
+['a','i','u','e','o'],
+['ka','ki','ku','ke','ko'],
+['sa','shi','su','se','so'],
+['ta','chi','tsu','te','to'],
+['na','ni','nu','ne','no'],
+['ha','hi','fu','he','ho'],
+['ma','mi','mu','me','mo'],
+['ya','','yu','','yo'],
+['ra','ri','ru','re','ro'],
+['wa','','','','wo'],
+['n','','','','']
+];
+
+function makeTable(id,chars,read){
+ let h='<tr><th>A</th><th>I</th><th>U</th><th>E</th><th>O</th></tr>';
+ chars.forEach((row,i)=>{
+  h+='<tr>'+row.map((c,j)=>
+  `<td>${c?'<span class="char">'+c+'</span><br><span class="romaji">'+read[i][j]+'</span>':'—'}</td>`).join('')+'</tr>';
+ });
+ document.getElementById(id).innerHTML=h;
+}
+
+makeTable('hira',hira,rom);
+makeTable('kata',kata,rom);
+
+const voiced=[
+['が','ぎ','ぐ','げ','ご'],
+['ざ','じ','ず','ぜ','ぞ'],
+['だ','ぢ','づ','で','ど'],
+['ば','び','ぶ','べ','ぼ'],
+['ぱ','ぴ','ぷ','ぺ','ぽ']
+];
+
+const voicedRom=[
+['ga','gi','gu','ge','go'],
+['za','ji','zu','ze','zo'],
+['da','ji','zu','de','do'],
+['ba','bi','bu','be','bo'],
+['pa','pi','pu','pe','po']
+];
+
+const kataVoiced=voiced.map(r=>r.map(c=>c.replace(/[が-ぽ]/g,(x)=>String.fromCharCode(x.charCodeAt(0)+0x60))));
+
+makeTable('hira2',voiced,voicedRom);
+makeTable('kata2',kataVoiced,voicedRom);
+
+const combo=[
+['きゃ','きゅ','きょ'],
+['しゃ','しゅ','しょ'],
+['ちゃ','ちゅ','ちょ'],
+['にゃ','にゅ','にょ'],
+['ひゃ','ひゅ','ひょ'],
+['みゃ','みゅ','みょ'],
+['りゃ','りゅ','りょ'],
+['ぎゃ','ぎゅ','ぎょ'],
+['じゃ','じゅ','じょ'],
+['びゃ','びゅ','びょ'],
+['ぴゃ','ぴゅ','ぴょ']
+];
+
+const comboRom=[
+['kya','kyu','kyo'],
+['sha','shu','sho'],
+['cha','chu','cho'],
+['nya','nyu','nyo'],
+['hya','hyu','hyo'],
+['mya','myu','myo'],
+['rya','ryu','ryo'],
+['gya','gyu','gyo'],
+['ja','ju','jo'],
+['bya','byu','byo'],
+['pya','pyu','pyo']
+];
+
+function comboTable(id,chars,reads){
+ let h='<tr><th>YA</th><th>YU</th><th>YO</th></tr>';
+ chars.forEach((r,i)=>{
+  h+='<tr>'+r.map((c,j)=>`<td><span class="char">${c}</span><br><span class="romaji">${reads[i][j]}</span></td>`).join('')+'</tr>';
+ });
+ document.getElementById(id).innerHTML=h;
+}
+
+comboTable('hira3',combo,comboRom);
+comboTable('kata3',combo.map(r=>r.map(c=>c.replace('ゃ','ャ').replace('ゅ','ュ').replace('ょ','ョ'))),comboRom);
+
+const kanjiData={
+N5:[['一','いち','satu'],['二','に','dua'],['三','さん','tiga'],['四','よん','empat'],['五','ご','lima'],['六','ろく','enam'],['七','なな','tujuh'],['八','はち','delapan'],['九','きゅう','sembilan'],['十','じゅう','sepuluh'],['日','にち','hari'],['月','げつ','bulan'],['火','か','api'],['水','すい','air'],['木','もく','pohon'],['金','きん','emas'],['土','ど','tanah'],['人','ひと','orang'],['山','やま','gunung'],['川','かわ','sungai'],['田','た','sawah'],['上','うえ','atas'],['下','した','bawah'],['中','なか','tengah'],['大','おお','besar'],['小','ちい','kecil'],['本','ほん','buku'],['学','がく','belajar'],['校','こう','sekolah'],['生','せい','hidup'],['先','せん','dulu'],['年','ねん','tahun'],['時','じ','waktu'],['分','ふん','menit'],['半','はん','setengah'],['前','まえ','depan'],['後','あと','belakang'],['毎','まい','setiap'],['何','なに','apa'],['見','み','melihat'],['行','い','pergi'],['来','く','datang'],['食','た','makan'],['飲','の','minum'],['休','やす','istirahat'],['話','はな','bicara'],['語','ご','bahasa'],['読','よ','membaca'],['書','か','menulis'],['聞','き','mendengar']],
+N4:[['会','あ','bertemu'],['同','おな','sama'],['事','こと','hal'],['自','じ','diri'],['社','しゃ','perusahaan'],['発','はつ','berangkat'],['者','もの','orang'],['地','ち','tanah'],['業','ぎょう','pekerjaan'],['方','ほう','cara'],['新','あたら','baru'],['場','ば','tempat'],['員','いん','anggota'],['立','た','berdiri'],['開','ひら','membuka'],['手','て','tangan'],['力','ちから','tenaga'],['問','と','bertanya'],['代','だい','generasi'],['明','あか','terang']],
+N3:[['政','せい','politik'],['議','ぎ','diskusi'],['民','みん','rakyat'],['連','れん','hubungan'],['対','たい','lawan'],['部','ぶ','bagian'],['合','あ','cocok'],['市','し','kota'],['内','ない','dalam'],['相','そう','saling'],['定','てい','tetap'],['回','かい','putaran'],['選','せん','memilih'],['米','べい','beras'],['実','じつ','nyata'],['関','かん','hubungan'],['決','けつ','memutuskan'],['全','ぜん','semua'],['表','ひょう','tabel'],['戦','せん','perang']],
+N2:[['党','とう','partai'],['協','きょう','kerja sama'],['総','そう','umum'],['区','く','distrik'],['領','りょう','wilayah'],['県','けん','prefektur'],['設','せつ','mendirikan'],['保','ほ','melindungi'],['改','かい','mengubah'],['程','てい','tingkat'],['権','けん','hak'],['基','き','dasar'],['数','すう','jumlah'],['情','じょう','informasi'],['能','のう','kemampuan'],['得','とく','memperoleh'],['解','かい','memahami'],['資','し','modal'],['際','さい','kesempatan'],['報','ほう','laporan']],
+N1:[['憲','けん','konstitusi'],['遺','い','warisan'],['繁','はん','makmur'],['諸','しょ','berbagai'],['臨','りん','menghadapi'],['憶','おく','ingatan'],['潜','せん','tersembunyi'],['懸','けん','menggantung'],['需','じゅ','kebutuhan'],['貢','こう','kontribusi'],['顕','けん','jelas'],['譲','じょう','menyerahkan'],['覆','ふく','menutupi'],['擁','よう','melindungi'],['濫','らん','meluap'],['謹','きん','hormat'],['懲','ちょう','menghukum'],['陥','かん','jatuh'],['赴','ふ','menuju'],['妥','だ','sesuai']]
 };
-const lessonSamples={
-"Hiragana & Katakana":{goal:"Mengenali huruf dasar Jepang dan membaca bunyi vokal.",body:"Bahasa Jepang menggunakan Hiragana, Katakana, dan Kanji. Hiragana biasanya dipakai untuk kata Jepang dan unsur tata bahasa. Katakana sering dipakai untuk kata serapan dan nama asing. Mulai hafalkan lima vokal: あ a, い i, う u, え e, お o. Bunyi Jepang umumnya konsisten.",ex:"あ い う え お　／　ア イ ウ エ オ",practice:"あ dibaca…",options:["a","i","u","e"],answer:0,explain:"あ dibaca a. Coba tulis berulang sambil mengucapkan bunyinya."},
-"Salam dan perkenalan":{goal:"Menggunakan salam dan memperkenalkan diri secara sederhana.",body:"おはようございます = selamat pagi (sopan). こんにちは = halo/selamat siang. こんばんは = selamat malam. ありがとうございます = terima kasih. はじめまして = salam saat pertama bertemu. よろしくおねがいします = senang berkenalan / mohon bantuannya.",ex:"はじめまして。わたしは いか です。よろしくおねがいします。",practice:"Apa arti はじめまして?",options:["Selamat malam","Salam saat pertama bertemu","Terima kasih","Sampai jumpa"],answer:1,explain:"はじめまして digunakan saat pertama kali bertemu seseorang."},
-"Angka, waktu, dan tanggal":{goal:"Menyebut angka, jam, dan hari dasar.",body:"Angka dasar: 一（いち）1, 二（に）2, 三（さん）3, 四（よん／し）4, 五（ご）5, 六（ろく）6, 七（なな／しち）7, 八（はち）8, 九（きゅう／く）9, 十（じゅう）10. Jam memakai ～時（じ）dan menit ～分（ふん／ぷん）. Hari: 月曜日 Senin, 火曜日 Selasa, 水曜日 Rabu.",ex:"いま なんじですか。— Sekarang jam berapa？",practice:"七 dibaca…",options:["roku","nana / shichi","hachi","kyuu"],answer:1,explain:"七 memiliki bacaan なな (nana) atau しち (shichi), bergantung konteks."},
-"Partikel は・の・を・に":{goal:"Mengenali fungsi partikel yang sering muncul di N5.",body:"は menandai topik (dibaca wa). の menghubungkan kepemilikan atau hubungan: わたしの本 = buku saya. を menandai objek tindakan (dibaca o). に dapat menandai waktu atau tujuan. で menandai tempat berlangsungnya kegiatan.",ex:"わたしは がっこうで にほんごを べんきょうします。",practice:"Partikel objek pada 本を読みます adalah…",options:["は","の","を","に"],answer:2,explain:"を menandai objek yang dibaca, yaitu 本 (buku)."},
-"Kata kerja bentuk ます":{goal:"Membuat kalimat kegiatan sehari-hari dengan bentuk sopan.",body:"Bentuk ます menyatakan kegiatan dengan gaya sopan. Contoh: 食べます（たべます）makan, 飲みます（のみます）minum, 行きます（いきます）pergi, 見ます（みます）melihat, します melakukan. Bentuk lampau: ました. Negatif: ません. Lampau negatif: ませんでした.",ex:"毎日（まいにち）日本語を勉強します。— Saya belajar bahasa Jepang setiap hari.",practice:"Bentuk lampau sopan dari 行きます adalah…",options:["行きません","行きました","行きたい","行くです"],answer:1,explain:"行きました berarti sudah pergi; ました adalah bentuk lampau sopan."},
-"Kata sifat い dan な":{goal:"Mendeskripsikan benda, orang, dan tempat.",body:"Kata sifat い biasanya berakhir dengan い: おいしい (enak), あたらしい (baru), たかい (mahal/tinggi). Kata sifat な: しずか (tenang), きれい (bersih/indah), ゆうめい (terkenal). Sebelum kata benda, kata sifat な memakai な: しずかな町（まち）.",ex:"この店（みせ）は おいしいです。— Restoran ini enak.",practice:"Pilih frasa yang benar: kota yang tenang",options:["しずか町","しずかな町","しずかい町","町しずか"],answer:1,explain:"Kata sifat な menggunakan な sebelum kata benda: しずかな町."},
-"Kosakata kehidupan sehari-hari":{goal:"Mengenali kosakata umum untuk rumah, sekolah, dan kegiatan.",body:"Keluarga: 母（はは）ibu saya, 父（ちち）ayah saya. Tempat: 学校（がっこう）sekolah, 家（いえ）rumah, 店（みせ）toko. Benda: 本（ほん）buku, 水（みず）air, 電車（でんしゃ）kereta. Kegiatan: 読む（よむ）membaca, 書く（かく）menulis, 聞く（きく）mendengar.",ex:"本を読みます。— Saya membaca buku。",practice:"電車（でんしゃ）berarti…",options:["Mobil","Kereta","Sepeda","Pesawat"],answer:1,explain:"電車（でんしゃ）berarti kereta listrik."},
-"Kalimat negatif dan lampau":{goal:"Mengubah kalimat sederhana ke bentuk negatif dan lampau.",body:"Untuk kata kerja sopan, ません adalah negatif: 食べません (tidak makan). ました adalah lampau: 食べました (sudah makan). ませんでした adalah lampau negatif: 食べませんでした (tidak makan). Untuk です, bentuk negatif sopan adalah じゃありません／ではありません dan lampau でした.",ex:"きのう、コーヒーを飲みませんでした。— Kemarin saya tidak minum kopi.",practice:"Bentuk negatif dari 見ます adalah…",options:["見ました","見ません","見たい","見る"],answer:1,explain:"見ません berarti tidak melihat dalam bentuk sopan."},
-"Bertanya dengan か・何・どこ":{goal:"Menyusun pertanyaan sederhana.",body:"か diletakkan di akhir kalimat untuk membentuk pertanyaan sopan. 何（なに／なん）= apa, どこ = di mana, だれ = siapa, いつ = kapan, どう = bagaimana, いくら = berapa harga.",ex:"これは何ですか。— Ini apa?",practice:"だれ berarti…",options:["Apa","Siapa","Di mana","Kapan"],answer:1,explain:"だれ berarti siapa."},
-"Partikel で dan へ":{goal:"Memahami tempat aktivitas dan arah tujuan.",body:"で menunjukkan tempat suatu kegiatan dilakukan: 図書館で本を読みます (membaca buku di perpustakaan). へ menunjukkan arah tujuan dan dibaca e: 日本へ行きます (pergi ke Jepang). に juga dapat menandai tujuan kedatangan.",ex:"バスで学校へ行きます。— Saya pergi ke sekolah naik bus.",practice:"Partikel untuk tempat berlangsungnya kegiatan adalah…",options:["で","を","の","は"],answer:0,explain:"で menandai tempat kegiatan berlangsung atau alat/cara."},
-"Latihan membaca N5":{goal:"Membaca paragraf pendek dan menangkap informasi.",body:"Baca teks perlahan. Cari kata waktu, tempat, subjek, dan kata kerja. Tidak perlu menerjemahkan setiap kata jika pertanyaan hanya menanyakan informasi tertentu.",ex:"わたしは アニです。毎日 7時に おきます。学校で 日本語を 勉強します。",practice:"Dalam teks, アニ bangun pukul…",options:["6","7","8","9"],answer:1,explain:"毎日 7時に おきます berarti setiap hari bangun pukul 7."},
-"Membaca & memahami kalimat dasar":{goal:"Memahami pola kalimat sederhana dan informasi dasar.",body:"Pola umum: [Topik] は [informasi] です. Pertanyaan memakai か di akhir: 学生ですか。— Apakah (Anda) pelajar? Kata tanya: だれ siapa, 何（なに）apa, どこ di mana, いつ kapan, いくら berapa harga. Dalam bahasa Jepang, kata kerja sering berada di akhir kalimat.",ex:"田中さんは日本人です。— Tanaka adalah orang Jepang。",practice:"どこか bertanya tentang…",options:["Siapa","Apa","Di mana","Kapan"],answer:2,explain:"どこ berarti di mana; どこですか = di mana?"}
+
+function showKanji(){
+ let l=document.getElementById('kanjiLevel').value;
+ document.getElementById('kanjiGrid').innerHTML=kanjiData[l].map(x=>
+ `<div class="card"><h2>${x[0]}</h2><p>${x[1]}</p><b>${x[2]}</b></div>`).join('');
+}
+showKanji();
+
+const vocabData={
+N5:[['学生','gakusei','siswa'],['先生','sensei','guru'],['学校','gakkou','sekolah'],['友達','tomodachi','teman'],['家','ie','rumah'],['水','mizu','air'],['今日','kyou','hari ini'],['明日','ashita','besok'],['昨日','kinou','kemarin'],['日本語','nihongo','bahasa Jepang']],
+N4:[['経験','keiken','pengalaman'],['必要','hitsuyou','perlu'],['準備','junbi','persiapan'],['連絡','renraku','menghubungi'],['説明','setsumei','penjelasan'],['予定','yotei','rencana'],['安心','anshin','tenang'],['注意','chuui','perhatian'],['特別','tokubetsu','khusus'],['相談','soudan','konsultasi']],
+N3:[['影響','eikyou','pengaruh'],['確認','kakunin','konfirmasi'],['状況','joukyou','situasi'],['原因','genin','penyebab'],['結果','kekka','hasil'],['関係','kankei','hubungan'],['比較','hikaku','perbandingan'],['判断','handan','penilaian'],['意見','iken','pendapat'],['可能','kanou','mungkin']],
+N2:[['環境','kankyou','lingkungan'],['制度','seido','sistem'],['傾向','keikou','kecenderungan'],['効率','kouritsu','efisiensi'],['現象','genshou','fenomena'],['役割','yakuwari','peran'],['対象','taishou','objek'],['評価','hyouka','evaluasi'],['維持','iji','mempertahankan'],['課題','kadai','tantangan']],
+N1:[['曖昧','aimai','ambigu'],['促進','sokushin','mendorong'],['顕著','kenchou','menonjol'],['妥協','dakyou','kompromi'],['緩和','kanwa','meringankan'],['遂行','suikou','melaksanakan'],['矛盾','mujun','kontradiksi'],['把握','haaku','memahami'],['貫徹','kantetsu','menjalankan'],['兆候','choukou','tanda']]
 };
-function sampleFor(title,level){return lessonSamples[title]||{goal:"Pelajari konsep dan contoh pada modul "+title+".",body:"Mulailah dengan memahami pola, lalu catat kosakata dan contoh. Materi setiap level ICA LINGO akan dikembangkan bertahap dengan penjelasan bahasa Indonesia, latihan, dan evaluasi.",ex:"Contoh: 日本語を勉強します。— Saya belajar Bahasa Jepang.",practice:"Apa arti 日本語?",options:["Bahasa Jepang","Bahasa Inggris","Bahasa Korea","Bahasa China"],answer:0,explain:"日本語（にほんご）berarti Bahasa Jepang."}}
-let selectedLevel="N5";
-function renderLevels(){document.getElementById("levelCards").innerHTML=Object.keys(levels).map(l=>`<div class="level ${l===selectedLevel?'selected':''}" onclick="chooseLevel('${l}')"><strong>${l}</strong><small>${l==='N5'?'Pemula':l==='N4'?'Dasar lanjutan':l==='N3'?'Menengah':l==='N2'?'Menengah atas':'Mahir'}</small><div class="progress"><span style="width:${localStorage['ica-'+l]||0}%"></span></div></div>`).join('')}
-function chooseLevel(l){selectedLevel=l;document.getElementById("levelSelect").value=l;const n5Items=["Hiragana bisa dibaca tanpa tabel","Katakana bisa dibaca tanpa tabel","Memahami partikel は・が・を・に・で","Bisa membuat kalimat ます dan negatif","Bisa mengubah kata kerja ke bentuk lampau","Memahami kata sifat い dan な","Menguasai angka, tanggal, dan waktu dasar","Bisa memahami bacaan pendek N5","Bisa memperkenalkan diri dan bertanya sederhana"];
-let n5Done=JSON.parse(localStorage.getItem("icaN5Done")||"[]");
-function renderN5Checklist(){document.getElementById("n5checklist").innerHTML=n5Items.map((t,i)=>`<label style="display:block;padding:10px;border-bottom:1px solid #eee"><input type="checkbox" ${n5Done.includes(i)?"checked":""} onchange="toggleN5(${i},this.checked)"> ${t}</label>`).join("");document.getElementById("n5progress").textContent=`${n5Done.length}/9 selesai`;}
-function toggleN5(i,v){n5Done=v?[...new Set([...n5Done,i])]:n5Done.filter(x=>x!==i);localStorage.setItem("icaN5Done",JSON.stringify(n5Done));renderN5Checklist();}
-let n5qi=0;const n5quick=[["わたしは水___飲みます。",["を","に","で","が"],0,"を menandai objek."],["毎日、七時___起きます。",["を","に","で","へ"],1,"に dipakai untuk waktu tertentu."],["学校___日本語を勉強します。",["に","で","を","と"],1,"で menandai tempat aktivitas."],["昨日、映画を___。",["見ます","見ました","見ません","見たい"],1,"見ました adalah bentuk lampau."],["この本は___です。",["おもしろい","おもしろく","おもしろかった","おもしろくて"],0,"Kata sifat い diikuti です."],["友だち___行きます。",["と","を","で","が"],0,"と berarti bersama."],["りんごを食べ___です。",["たい","ます","でした","ません"],0,"～たいです menyatakan keinginan."],["あそこに犬が___。",["あります","います","です","します"],1,"います untuk makhluk hidup."],["すみません、もう一度___。",["お願いします","あります","行きます","です"],0,"もう一度お願いします = tolong sekali lagi."],["これはだれ___かばんですか。",["の","を","に","で"],0,"の menunjukkan kepemilikan."]];
-function nextN5Quick(){let q=n5quick[n5qi%n5quick.length];document.getElementById("n5quickQ").textContent=q[0];document.getElementById("n5quickOpts").innerHTML=q[1].map((o,i)=>`<button onclick="checkN5Quick(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join("");document.getElementById("n5quickFeedback").textContent="";n5qi++;}
-function checkN5Quick(i){let q=n5quick[(n5qi-1)%n5quick.length];document.getElementById("n5quickFeedback").textContent=(i===q[2]?"Benar! ":"Belum tepat. Jawaban: "+q[1][q[2]]+". ")+q[3];}
-renderN5Checklist();nextN5Quick();
 
-const roadData={
-N5:{title:"N5 — Pemula Dasar",goal:"Memahami ungkapan sehari-hari, kalimat sederhana, dan bacaan pendek dengan kosakata serta kanji dasar.",topics:[
-["Hiragana & Katakana","Baca dan tulis 46 kana dasar, dakuten, handakuten, kombinasi yōon, sokuon っ, vokal panjang."],
-["Kalimat nominal","NはNです／ではありません／でした／じゃありませんでした; pertanyaan dengan か."],
-["Partikel inti","は topik, が subjek, を objek, に waktu/tujuan, で lokasi aktivitas, へ arah, と bersama, も juga, の kepemilikan."],
-["Kata kerja sopan","ます・ません・ました・ませんでした; kelompok kata kerja dan kata kerja tidak beraturan する・来る."],
-["Kata sifat & deskripsi","い-adjective dan な-adjective; bentuk negatif/lampau; すき・きらい・じょうず・へた."],
-["Angka, waktu & tempat","Angka, jam, tanggal, hari, frekuensi; ここ・そこ・あそこ・どこ; これ・それ・あれ."],
-["Pola penting","～たいです ingin; ～てください permintaan; ～てもいい izin; ～てはいけません larangan; ～から sebab dasar."],
-["Bacaan & percakapan","Perkenalan, keluarga, rutinitas, belanja, arah, jadwal, undangan, pesan singkat."]
-]},
-N4:{title:"N4 — Pemula Lanjut",goal:"Memahami percakapan sehari-hari yang lebih luas dan teks sederhana dengan struktur kalimat lebih beragam.",topics:[
-["Bentuk biasa (普通形)","だ／じゃない／だった／じゃなかった; bentuk kamus, ない, た, dan penggunaannya dalam percakapan."],
-["Bentuk て lanjutan","～てみる mencoba; ～ておく persiapan; ～てしまう selesai/tidak sengaja; ～てから setelah."],
-["Pengalaman & harapan","～たことがある pernah; ～つもり rencana; ～と思う berpendapat; ～たいと思う ingin."],
-["Kewajiban & izin","～なければならない harus; ～なくてもいい tidak perlu; ～てもいい boleh; ～てはいけない tidak boleh."],
-["Perbandingan & pilihan","～より lebih; ～ほど～ない tidak se…; ～のほうが lebih; ～か～ atau."],
-["Kondisional dasar","～と akibat otomatis; ～たら jika/setelah; ～なら kalau konteksnya; ～ても meskipun."],
-["Memberi & menerima","あげる・くれる・もらう serta ～てあげる／くれる／もらう."],
-["Kanji & bacaan","Target pengenalan sekitar 300 kanji secara bertahap; membaca pengumuman, email sederhana, cerita pendek."]
-]},
-N3:{title:"N3 — Menengah",goal:"Menangkap inti percakapan dan teks sehari-hari, memahami hubungan ide, alasan, kontras, serta maksud penutur.",topics:[
-["Menghubungkan gagasan","～し～し; ～ために tujuan/sebab; ～ので alasan; ～のに kontras; ～一方で di sisi lain."],
-["Niat & perubahan","～ようにする berusaha membiasakan; ～ことにする keputusan pribadi; ～ことになる ketetapan; ～ようになる perubahan kemampuan/kebiasaan."],
-["Penjelasan & dugaan","～そうだ tampaknya/kabar; ～らしい rupanya; ～ようだ seperti; ～みたい informal; ～はずだ seharusnya."],
-["Syarat & batas","～ば; ～場合; ～限り selama; ～さえ～ば asalkan; ～ても tetap/meskipun."],
-["Pasif & kausatif dasar","受身 bentuk pasif; 使役 bentuk menyuruh/membiarkan; penggunaan dalam situasi sosial."],
-["Ungkapan sikap","～べき sebaiknya; ～わけだ berarti/pantas; ～わけではない bukan berarti; ～ことはない tidak perlu."],
-["Kosakata tematik","Pendidikan, pekerjaan, masyarakat, kesehatan, lingkungan, teknologi, opini dan berita sederhana."],
-["Bacaan & listening","Artikel pendek, pengumuman, dialog dengan maksud tersirat sederhana; rangkum gagasan utama."]
-]},
-N2:{title:"N2 — Menengah Atas",goal:"Memahami artikel, berita, penjelasan, dan percakapan alami dengan detail serta sudut pandang penulis.",topics:[
-["Kontras & konsesi","～にもかかわらず meskipun; ～ものの walaupun; ～一方; ～反面 sisi lain; ～とはいえ sekalipun."],
-["Penalaran & kesimpulan","～わけではない; ～に違いない; ～に決まっている; ～ことから; ～以上 (は) karena/sudah."],
-["Formalitas & konteks","～において di; ～に対して terhadap; ～に関して mengenai; ～をめぐって seputar; ～に基づいて berdasarkan."],
-["Kecenderungan & evaluasi","～傾向がある; ～にすぎない hanya; ～わりに meski; ～だけあって memang pantas."],
-["Nuansa verba & ungkapan","Verba majemuk, kolokasi, idiom, kata formal dan perbedaan kata yang mirip."],
-["Kanji & kosakata akademik","Perluas kosakata abstrak tentang ekonomi, kebijakan, lingkungan, budaya, pendidikan, dan kerja."],
-["Membaca cepat","Identifikasi tesis, alasan, contoh, kesimpulan, referensi kata ganti, dan sikap penulis."],
-["Listening tingkat lanjut","Percakapan cepat, rapat, pengumuman, wawancara; catat poin, tujuan, dan perubahan topik."]
-]},
-N1:{title:"N1 — Mahir",goal:"Memahami bahasa Jepang kompleks, abstrak, implisit, dan bernuansa dalam teks serta percakapan tingkat tinggi.",topics:[
-["Grammar bernuansa tinggi","～を余儀なくされる terpaksa; ～に即して sesuai; ～と相まって berpadu; ～をものともせず tanpa gentar; ～にたえる layak."],
-["Sikap & implikasi","～にほかならない tidak lain; ～とはいえ; ～かねない berpotensi; ～ずにはおかない pasti menimbulkan; ～に越したことはない."],
-["Register formal & sastra","Bahasa editorial, akademik, laporan, pidato, ungkapan formal dan konstruksi tertulis."],
-["Kosakata abstrak","Politik publik, filsafat, ekonomi, sains, budaya, etika, kritik, analisis dan idiom."],
-["Kanji tingkat tinggi","Perluasan pengenalan sekitar 2.000 kanji umum secara bertahap; fokus komponen, bacaan, dan kosakata."],
-["Membaca argumentatif","Teks panjang; bandingkan argumen, temukan asumsi, inferensi, nada, dan tujuan penulis."],
-["Listening autentik","Diskusi panel, kuliah, berita, debat; tangkap detail, maksud implisit, dan hubungan pembicara."],
-["Strategi ujian","Kelola waktu, eliminasi distraktor, tandai soal sulit, dan evaluasi kesalahan berdasarkan kategori."]
-]}};
-function renderRoadmap(level){const d=roadData[level];document.getElementById("roadmapContent").innerHTML=`<span class="tag">${level} STUDY PATH</span><h2>${d.title}</h2><p>${d.goal}</p><div class="cards">${d.topics.map((t,i)=>`<article class="card"><span class="tag">TOPIK ${String(i+1).padStart(2,"0")}</span><h3>${t[0]}</h3><p>${t[1]}</p></article>`).join("")}</div><p><b>Rekomendasi:</b> pelajari satu topik, tulis 5 contoh kalimat sendiri, lalu kerjakan simulasi level ${level}.</p>`;}
+function showVocab(){
+ let l=document.getElementById('vocabLevel').value;
+ document.getElementById('vocabRows').innerHTML=vocabData[l].map(x=>
+ `<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td></tr>`).join('');
+}
+showVocab();
 
-renderLevels();showView('learn');renderModules()}
-function renderModules(){let l=document.getElementById("levelSelect").value;selectedLevel=l;document.getElementById("levelDesc").textContent=levels[l].desc;document.getElementById("moduleCards").innerHTML=levels[l].mods.map((m,i)=>`<div class="card"><span class="tag">MODUL ${i+1}</span><h3>${m}</h3><p>Tujuan, penjelasan, contoh, dan latihan singkat.</p><button class="btn primary" onclick="openLesson('${m.replace(/'/g,"\\'")}','${l}')">Buka modul →</button></div>`).join('')}
-function openLesson(title,l){let s=sampleFor(title,l);let box=document.getElementById("lessonContent");box.classList.remove("hidden");box.innerHTML=`<span class="tag">${l} · MODUL</span><h3>${title}</h3><p><b>Tujuan belajar:</b> ${s.goal}</p><p>${s.body}</p><div class="example"><b>Contoh</b><br><span class="jp">${s.ex}</span></div><h4>Latihan pemahaman</h4><p>${s.practice}</p><div class="quiz-options">${s.options.map((o,i)=>`<button onclick="lessonAnswer(this,${i},${s.answer},'${s.explain.replace(/'/g,"\\'")}')">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div><div class="feedback" id="lessonFeedback"></div><button class="btn" onclick="markComplete('${l}')">Tandai modul selesai ✓</button>`;box.scrollIntoView({behavior:"smooth"})}
-function lessonAnswer(btn,i,a,ex){document.querySelectorAll("#lessonContent .quiz-options button").forEach(b=>b.disabled=true);btn.classList.add(i===a?"correct":"wrong");document.getElementById("lessonFeedback").textContent=(i===a?"Benar! ":"Belum tepat. ")+ex}
-function markComplete(l){let p=Math.min(100,(+(localStorage['ica-'+l]||0)+12));localStorage['ica-'+l]=p;const n5Items=["Hiragana bisa dibaca tanpa tabel","Katakana bisa dibaca tanpa tabel","Memahami partikel は・が・を・に・で","Bisa membuat kalimat ます dan negatif","Bisa mengubah kata kerja ke bentuk lampau","Memahami kata sifat い dan な","Menguasai angka, tanggal, dan waktu dasar","Bisa memahami bacaan pendek N5","Bisa memperkenalkan diri dan bertanya sederhana"];
-let n5Done=JSON.parse(localStorage.getItem("icaN5Done")||"[]");
-function renderN5Checklist(){document.getElementById("n5checklist").innerHTML=n5Items.map((t,i)=>`<label style="display:block;padding:10px;border-bottom:1px solid #eee"><input type="checkbox" ${n5Done.includes(i)?"checked":""} onchange="toggleN5(${i},this.checked)"> ${t}</label>`).join("");document.getElementById("n5progress").textContent=`${n5Done.length}/9 selesai`;}
-function toggleN5(i,v){n5Done=v?[...new Set([...n5Done,i])]:n5Done.filter(x=>x!==i);localStorage.setItem("icaN5Done",JSON.stringify(n5Done));renderN5Checklist();}
-let n5qi=0;const n5quick=[["わたしは水___飲みます。",["を","に","で","が"],0,"を menandai objek."],["毎日、七時___起きます。",["を","に","で","へ"],1,"に dipakai untuk waktu tertentu."],["学校___日本語を勉強します。",["に","で","を","と"],1,"で menandai tempat aktivitas."],["昨日、映画を___。",["見ます","見ました","見ません","見たい"],1,"見ました adalah bentuk lampau."],["この本は___です。",["おもしろい","おもしろく","おもしろかった","おもしろくて"],0,"Kata sifat い diikuti です."],["友だち___行きます。",["と","を","で","が"],0,"と berarti bersama."],["りんごを食べ___です。",["たい","ます","でした","ません"],0,"～たいです menyatakan keinginan."],["あそこに犬が___。",["あります","います","です","します"],1,"います untuk makhluk hidup."],["すみません、もう一度___。",["お願いします","あります","行きます","です"],0,"もう一度お願いします = tolong sekali lagi."],["これはだれ___かばんですか。",["の","を","に","で"],0,"の menunjukkan kepemilikan."]];
-function nextN5Quick(){let q=n5quick[n5qi%n5quick.length];document.getElementById("n5quickQ").textContent=q[0];document.getElementById("n5quickOpts").innerHTML=q[1].map((o,i)=>`<button onclick="checkN5Quick(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join("");document.getElementById("n5quickFeedback").textContent="";n5qi++;}
-function checkN5Quick(i){let q=n5quick[(n5qi-1)%n5quick.length];document.getElementById("n5quickFeedback").textContent=(i===q[2]?"Benar! ":"Belum tepat. Jawaban: "+q[1][q[2]]+". ")+q[3];}
-renderN5Checklist();nextN5Quick();
+const grammarData={
+N5:[['A は B です','A adalah B','わたしは学生です。Saya siswa.'],['A の B','Kepemilikan','わたしの本。Buku saya.'],['〜ます','Bentuk sopan','毎日勉強します。Saya belajar setiap hari.'],['〜ません','Bentuk negatif','食べません。Tidak makan.'],['に / へ','Waktu atau tujuan','学校へ行きます。Pergi ke sekolah.']],
+N4:[['〜たことがある','Pernah melakukan','日本へ行ったことがあります。'],['〜ながら','Sambil melakukan','音楽を聞きながら勉強します。'],['〜ので','Karena','雨なので行きません。'],['〜つもり','Berniat','勉強するつもりです。'],['〜ようになる','Menjadi bisa / terbiasa','日本語が話せるようになりました。']],
+N3:[['〜ように','Supaya','忘れないようにメモします。'],['〜ばかり','Baru saja / hanya','食べたばかりです。'],['〜わけではない','Tidak berarti','嫌いなわけではありません。'],['〜ことにする','Memutuskan','毎日勉強することにします。'],['〜おかげで','Berkat','先生のおかげで合格しました。']],
+N2:[['〜に違いない','Pasti','彼は来るに違いない。'],['〜ものの','Walaupun','知っているものの説明できない。'],['〜一方で','Di sisi lain','便利な一方で高い。'],['〜に伴って','Seiring','人口増加に伴って変化する。'],['〜次第','Tergantung','結果次第で決めます。']],
+N1:[['〜を余儀なくされる','Terpaksa','変更を余儀なくされた。'],['〜にほかならない','Tidak lain adalah','努力の結果にほかならない。'],['〜と相まって','Bersama dengan','技術の進歩と相まって発展した。'],['〜を禁じ得ない','Tidak dapat menahan','驚きを禁じ得ない。'],['〜極まりない','Sangat / amat','失礼極まりない。']]
+};
 
-const roadData={
-N5:{title:"N5 — Pemula Dasar",goal:"Memahami ungkapan sehari-hari, kalimat sederhana, dan bacaan pendek dengan kosakata serta kanji dasar.",topics:[
-["Hiragana & Katakana","Baca dan tulis 46 kana dasar, dakuten, handakuten, kombinasi yōon, sokuon っ, vokal panjang."],
-["Kalimat nominal","NはNです／ではありません／でした／じゃありませんでした; pertanyaan dengan か."],
-["Partikel inti","は topik, が subjek, を objek, に waktu/tujuan, で lokasi aktivitas, へ arah, と bersama, も juga, の kepemilikan."],
-["Kata kerja sopan","ます・ません・ました・ませんでした; kelompok kata kerja dan kata kerja tidak beraturan する・来る."],
-["Kata sifat & deskripsi","い-adjective dan な-adjective; bentuk negatif/lampau; すき・きらい・じょうず・へた."],
-["Angka, waktu & tempat","Angka, jam, tanggal, hari, frekuensi; ここ・そこ・あそこ・どこ; これ・それ・あれ."],
-["Pola penting","～たいです ingin; ～てください permintaan; ～てもいい izin; ～てはいけません larangan; ～から sebab dasar."],
-["Bacaan & percakapan","Perkenalan, keluarga, rutinitas, belanja, arah, jadwal, undangan, pesan singkat."]
-]},
-N4:{title:"N4 — Pemula Lanjut",goal:"Memahami percakapan sehari-hari yang lebih luas dan teks sederhana dengan struktur kalimat lebih beragam.",topics:[
-["Bentuk biasa (普通形)","だ／じゃない／だった／じゃなかった; bentuk kamus, ない, た, dan penggunaannya dalam percakapan."],
-["Bentuk て lanjutan","～てみる mencoba; ～ておく persiapan; ～てしまう selesai/tidak sengaja; ～てから setelah."],
-["Pengalaman & harapan","～たことがある pernah; ～つもり rencana; ～と思う berpendapat; ～たいと思う ingin."],
-["Kewajiban & izin","～なければならない harus; ～なくてもいい tidak perlu; ～てもいい boleh; ～てはいけない tidak boleh."],
-["Perbandingan & pilihan","～より lebih; ～ほど～ない tidak se…; ～のほうが lebih; ～か～ atau."],
-["Kondisional dasar","～と akibat otomatis; ～たら jika/setelah; ～なら kalau konteksnya; ～ても meskipun."],
-["Memberi & menerima","あげる・くれる・もらう serta ～てあげる／くれる／もらう."],
-["Kanji & bacaan","Target pengenalan sekitar 300 kanji secara bertahap; membaca pengumuman, email sederhana, cerita pendek."]
-]},
-N3:{title:"N3 — Menengah",goal:"Menangkap inti percakapan dan teks sehari-hari, memahami hubungan ide, alasan, kontras, serta maksud penutur.",topics:[
-["Menghubungkan gagasan","～し～し; ～ために tujuan/sebab; ～ので alasan; ～のに kontras; ～一方で di sisi lain."],
-["Niat & perubahan","～ようにする berusaha membiasakan; ～ことにする keputusan pribadi; ～ことになる ketetapan; ～ようになる perubahan kemampuan/kebiasaan."],
-["Penjelasan & dugaan","～そうだ tampaknya/kabar; ～らしい rupanya; ～ようだ seperti; ～みたい informal; ～はずだ seharusnya."],
-["Syarat & batas","～ば; ～場合; ～限り selama; ～さえ～ば asalkan; ～ても tetap/meskipun."],
-["Pasif & kausatif dasar","受身 bentuk pasif; 使役 bentuk menyuruh/membiarkan; penggunaan dalam situasi sosial."],
-["Ungkapan sikap","～べき sebaiknya; ～わけだ berarti/pantas; ～わけではない bukan berarti; ～ことはない tidak perlu."],
-["Kosakata tematik","Pendidikan, pekerjaan, masyarakat, kesehatan, lingkungan, teknologi, opini dan berita sederhana."],
-["Bacaan & listening","Artikel pendek, pengumuman, dialog dengan maksud tersirat sederhana; rangkum gagasan utama."]
-]},
-N2:{title:"N2 — Menengah Atas",goal:"Memahami artikel, berita, penjelasan, dan percakapan alami dengan detail serta sudut pandang penulis.",topics:[
-["Kontras & konsesi","～にもかかわらず meskipun; ～ものの walaupun; ～一方; ～反面 sisi lain; ～とはいえ sekalipun."],
-["Penalaran & kesimpulan","～わけではない; ～に違いない; ～に決まっている; ～ことから; ～以上 (は) karena/sudah."],
-["Formalitas & konteks","～において di; ～に対して terhadap; ～に関して mengenai; ～をめぐって seputar; ～に基づいて berdasarkan."],
-["Kecenderungan & evaluasi","～傾向がある; ～にすぎない hanya; ～わりに meski; ～だけあって memang pantas."],
-["Nuansa verba & ungkapan","Verba majemuk, kolokasi, idiom, kata formal dan perbedaan kata yang mirip."],
-["Kanji & kosakata akademik","Perluas kosakata abstrak tentang ekonomi, kebijakan, lingkungan, budaya, pendidikan, dan kerja."],
-["Membaca cepat","Identifikasi tesis, alasan, contoh, kesimpulan, referensi kata ganti, dan sikap penulis."],
-["Listening tingkat lanjut","Percakapan cepat, rapat, pengumuman, wawancara; catat poin, tujuan, dan perubahan topik."]
-]},
-N1:{title:"N1 — Mahir",goal:"Memahami bahasa Jepang kompleks, abstrak, implisit, dan bernuansa dalam teks serta percakapan tingkat tinggi.",topics:[
-["Grammar bernuansa tinggi","～を余儀なくされる terpaksa; ～に即して sesuai; ～と相まって berpadu; ～をものともせず tanpa gentar; ～にたえる layak."],
-["Sikap & implikasi","～にほかならない tidak lain; ～とはいえ; ～かねない berpotensi; ～ずにはおかない pasti menimbulkan; ～に越したことはない."],
-["Register formal & sastra","Bahasa editorial, akademik, laporan, pidato, ungkapan formal dan konstruksi tertulis."],
-["Kosakata abstrak","Politik publik, filsafat, ekonomi, sains, budaya, etika, kritik, analisis dan idiom."],
-["Kanji tingkat tinggi","Perluasan pengenalan sekitar 2.000 kanji umum secara bertahap; fokus komponen, bacaan, dan kosakata."],
-["Membaca argumentatif","Teks panjang; bandingkan argumen, temukan asumsi, inferensi, nada, dan tujuan penulis."],
-["Listening autentik","Diskusi panel, kuliah, berita, debat; tangkap detail, maksud implisit, dan hubungan pembicara."],
-["Strategi ujian","Kelola waktu, eliminasi distraktor, tandai soal sulit, dan evaluasi kesalahan berdasarkan kategori."]
-]}};
-function renderRoadmap(level){const d=roadData[level];document.getElementById("roadmapContent").innerHTML=`<span class="tag">${level} STUDY PATH</span><h2>${d.title}</h2><p>${d.goal}</p><div class="cards">${d.topics.map((t,i)=>`<article class="card"><span class="tag">TOPIK ${String(i+1).padStart(2,"0")}</span><h3>${t[0]}</h3><p>${t[1]}</p></article>`).join("")}</div><p><b>Rekomendasi:</b> pelajari satu topik, tulis 5 contoh kalimat sendiri, lalu kerjakan simulasi level ${level}.</p>`;}
+function showGrammar(){
+ let l=document.getElementById('grammarLevel').value;
+ document.getElementById('grammarRows').innerHTML=grammarData[l].map(x=>
+ `<div class="card"><h3>${x[0]}</h3><p>${x[1]}</p><p><b>Contoh:</b> ${x[2]}</p></div>`).join('');
+}
+showGrammar();
 
-renderLevels();alert("Progres "+l+" tersimpan di perangkat ini.")}
-function showView(v){document.querySelectorAll(".view").forEach(e=>e.classList.add("hidden"));document.getElementById(v).classList.remove("hidden");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===v));if(v==="learn")renderModules()}
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showView(b.dataset.view));function speakJP(t){if(!("speechSynthesis" in window)){alert("Fitur suara browser tidak tersedia. Coba browser/perangkat lain.");return}let u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=.8;let voices=speechSynthesis.getVoices();let jp=voices.find(v=>v.lang.toLowerCase().startsWith("ja"));if(jp)u.voice=jp;speechSynthesis.speak(u)}document.getElementById("levelSelect").onchange=renderModules;
-const chars=[["あ","a","Hiragana"],["い","i","Hiragana"],["う","u","Hiragana"],["え","e","Hiragana"],["お","o","Hiragana"],["か","ka","Hiragana"],["き","ki","Hiragana"],["く","ku","Hiragana"],["け","ke","Hiragana"],["こ","ko","Hiragana"],["ア","a","Katakana"],["イ","i","Katakana"],["ウ","u","Katakana"],["エ","e","Katakana"],["オ","o","Katakana"],["日","にち / ひ","Kanji · hari/matahari"],["月","げつ / つき","Kanji · bulan"],["山","さん / やま","Kanji · gunung"],["川","せん / かわ","Kanji · sungai"]];
-let cs=document.getElementById("charSelect");cs.innerHTML=chars.map((c,i)=>`<option value="${i}">${c[0]} — ${c[1]}</option>`).join("");function setChar(){let c=chars[cs.value];document.getElementById("charBig").textContent=c[0];document.getElementById("charInfo").textContent="Bacaan: "+c[1]+" · "+c[2];}cs.onchange=setChar;setChar();
-const canvas=document.getElementById("drawCanvas"),ctx=canvas.getContext("2d");ctx.lineWidth=8;ctx.lineCap="round";ctx.lineJoin="round";let drawing=false;function pos(e){let r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}canvas.addEventListener("pointerdown",e=>{drawing=true;canvas.setPointerCapture(e.pointerId);let p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});canvas.addEventListener("pointermove",e=>{if(!drawing)return;let p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke()});canvas.addEventListener("pointerup",()=>drawing=false);canvas.addEventListener("pointercancel",()=>drawing=false);document.getElementById("clearCanvas").onclick=()=>ctx.clearRect(0,0,canvas.width,canvas.height);document.getElementById("showGuide").onclick=()=>{document.getElementById("guideText").classList.toggle("hidden");ctx.clearRect(0,0,canvas.width,canvas.height);ctx.save();ctx.strokeStyle="#e9ddd3";ctx.lineWidth=2;ctx.setLineDash([8,8]);ctx.beginPath();ctx.moveTo(canvas.width/2,0);ctx.lineTo(canvas.width/2,canvas.height);ctx.moveTo(0,canvas.height/2);ctx.lineTo(canvas.width,canvas.height/2);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle="#ef875455";ctx.font="240px serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(chars[cs.value][0],canvas.width/2,canvas.height/2);ctx.restore();};
-let kanaPool=chars.slice(0,15),kanaQ=null;function nextKana(){kanaQ=kanaPool[Math.floor(Math.random()*kanaPool.length)];document.getElementById("kanaQuiz").textContent="Huruf "+kanaQ[0]+" dibaca apa? Pilihan: "+kanaPool.filter(x=>x!==kanaQ).sort(()=>Math.random()-.5).slice(0,3).map(x=>x[1]).concat(kanaQ[1]).sort(()=>Math.random()-.5).join(" / ");}document.getElementById("kanaQuizBtn").onclick=nextKana;document.getElementById("nextKanaQuiz").onclick=nextKana;
-const questionBank={
-N5:[
-["あ","dibaca…",["a","i","u","e"],0],["い","dibaca…",["a","i","u","e"],1],["こんにちは berarti…","",["Selamat siang/halo","Selamat tidur","Terima kasih","Maaf"],0],
-["わたし ___ がくせいです。","Isi partikel yang tepat.",["を","は","に","で"],1],["みず berarti…","",["Air","Api","Buku","Kucing"],0],
-["日本語 dibaca…","",["にほんご","にちほん","ほんにち","にほん"],0],["七 dibaca…","",["roku","nana / shichi","hachi","kyuu"],1],
-["本（ほん）berarti…","",["Buku","Meja","Kursi","Pintu"],0],["学校（がっこう）berarti…","",["Rumah","Sekolah","Toko","Stasiun"],1],
-["昨日（きのう）berarti…","",["Besok","Hari ini","Kemarin","Lusa"],2],["行きます bentuk lampau…","",["行きません","行きました","行きたい","行く"],1],
-["おいしい berarti…","",["Enak","Mahal","Cepat","Baru"],0],["しずかな町 frasa ini berarti…","",["Kota ramai","Kota tenang","Kota besar","Kota baru"],1],
-["電車（でんしゃ）berarti…","",["Mobil","Kereta","Sepeda","Pesawat"],1],["どこ menanyakan…","",["Siapa","Apa","Di mana","Kapan"],2],
-["母（はは）berarti…","",["Ibu sendiri","Ibu orang lain","Kakak","Adik"],0],["ありがとうございます berarti…","",["Permisi","Terima kasih","Maaf","Selamat datang"],1],
-["毎日（まいにち）berarti…","",["Setiap hari","Minggu depan","Kemarin","Kadang-kadang"],0],["本を読みます objeknya adalah…","",["本","読みます","を","わたし"],0],
-["いま なんじですか berarti…","",["Hari apa sekarang?","Sekarang jam berapa?","Di mana sekarang?","Siapa sekarang?"],1]
-],
-N4:[["駅（えき）berarti…","",["Stasiun","Rumah sakit","Bandara","Kantor"],0],["～たことがあります menyatakan…","",["Pengalaman pernah","Rencana","Larangan","Kewajiban"],0],["昨日、映画を ___。", "Bentuk lampau dari 見ます",["見ます","見ました","見ません","見たい"],1],["ゆっくり berarti…","",["Dengan cepat","Perlahan","Sering","Tiba-tiba"],1],["会社（かいしゃ）berarti…","",["Perusahaan","Sekolah","Keluarga","Kota"],0]],
-N3:[["～ようにします paling dekat berarti…","",["Berusaha membiasakan/agar","Sudah pasti","Tidak mungkin","Karena"],0],["経験（けいけん）berarti…","",["Pengalaman","Kesempatan","Penjelasan","Keputusan"],0],["雨なのに berarti…","",["Walaupun hujan","Karena hujan","Jika hujan","Sebelum hujan"],0],["確認（かくにん）berarti…","",["Konfirmasi","Perubahan","Persiapan","Perjalanan"],0],["～ことになりました menunjukkan…","",["Keputusan/ketetapan yang menjadi hasil","Keinginan pribadi saja","Larangan","Perbandingan"],0]],
-N2:[["～にもかかわらず berarti…","",["Meskipun demikian","Karena itu","Seandainya","Sebelum"],0],["適切（てきせつ）berarti…","",["Tepat/pantas","Rumit","Berbahaya","Sementara"],0],["～わけではない menyatakan…","",["Tidak berarti bahwa…","Pasti…","Harus…","Seandainya…"],0],["傾向（けいこう）berarti…","",["Kecenderungan","Kesimpulan","Persyaratan","Kemampuan"],0],["～ものの paling dekat berarti…","",["Walaupun","Oleh sebab","Agar","Selama"],0]],
-N1:[["懸念（けねん）berarti…","",["Kekhawatiran","Harapan","Kebiasaan","Kesepakatan"],0],["～を余儀なくされる berarti…","",["Terpaksa harus…","Bebas memilih…","Berhasil…","Berencana…"],0],["著しい（いちじるしい）berarti…","",["Sangat mencolok/signifikan","Sangat ringan","Biasa saja","Tidak jelas"],0],["～に即して berarti…","",["Sesuai dengan/berdasarkan","Terlepas dari","Bertentangan dengan","Sebelum"],0],["打開（だかい）berarti…","",["Membuka jalan keluar dari kebuntuan","Memperburuk","Menunda","Mengulang"],0]]};
-const n5Extra=[
-["りんごを ___。","Makan apel.",["食べます","飲みます","見ます","聞きます"],0],["八時 ___ 学校へ行きます。","Partikel waktu.",["を","に","で","と"],1],["日本 ___ 来ました。","Asal.",["から","まで","だけ","しか"],0],["これは ___ の本ですか。","Buku milik siapa?",["だれ","どこ","いつ","なに"],0],["毎日、学校 ___ 日本語を勉強します。","Tempat aktivitas.",["に","へ","で","を"],2],["昨日は日曜日 ___。","Lampau です.",["です","でした","ではありません","でしょう"],1],["コーヒーを ___。","Minum kopi.",["食べます","飲みます","買います","読みます"],1],["駅はどこ ___ ありますか。","Lokasi.",["を","に","で","へ"],1],["友だち ___ 映画を見ます。","Bersama teman.",["と","に","で","を"],0],["このかばんは ___ です。","Mahal.",["高い","高く","高かった","高くない"],0],["きのう、テレビを ___。","Negatif lampau.",["見ません","見ませんでした","見ました","見たい"],1],["日本語が ___。","Suka bahasa Jepang.",["好きです","好きを","好きます","好きでした"],0],["あした、買い物に ___。","Pergi belanja.",["行きます","来ます","します","あります"],0],["教室に学生が十人 ___。","Ada siswa.",["います","あります","です","します"],0],["机の上に本が ___。","Buku ada di meja.",["います","あります","行きます","します"],1],["どんな音楽 ___ 好きですか。","Partikel kesukaan.",["が","を","に","で"],0],["もう昼ご飯を ___か。","Sudah makan siang?",["食べました","食べます","食べません","食べたい"],0],["この店はあまり ___。","Tidak terlalu mahal.",["高いです","高くないです","高かったです","高くです"],1],["窓を ___ください。","Tolong buka jendela.",["開けて","開けます","開ける","開けない"],0],["日本語を話すことが ___。","Bisa berbicara Jepang.",["できます","います","あります","します"],0],["今日は昨日 ___ 寒いです。","Lebih dingin.",["より","まで","から","しか"],0],["バス ___ 会社へ行きます。","Dengan bus.",["に","で","を","と"],1],["月曜日から金曜日 ___ 働きます。","Sampai Jumat.",["まで","から","だけ","でも"],0],["水をください berarti…","",["Tolong beri air","Saya minum air","Air itu mahal","Air ada di sini"],0],["いくらですか berarti…","",["Jam berapa?","Berapa harganya?","Di mana?","Siapa?"],1],["おなかがすきました berarti…","",["Saya haus","Saya lapar","Saya mengantuk","Saya sakit"],1],["お大事に berarti…","",["Semoga lekas sembuh","Selamat pagi","Terima kasih","Selamat datang"],0],["まっすぐ berarti…","",["Lurus","Kiri","Kanan","Dekat"],0],["近く（ちかく）berarti…","",["Jauh","Dekat","Lama","Baru"],1],["来週（らいしゅう）berarti…","",["Minggu lalu","Minggu ini","Minggu depan","Setiap minggu"],2]];
-questionBank.N5=questionBank.N5.concat(n5Extra);
+const readingData={
+N5:['わたしは学生です。毎日学校へ行きます。学校で日本語を勉強します。','この人は何を勉強しますか。',['英語','日本語','数学'],1],
+N4:['昨日、友達と図書館へ行きました。二時間本を読んでから、近くの喫茶店でコーヒーを飲みました。','昨日どこへ行きましたか。',['学校','図書館','会社'],1],
+N3:['最近、外国語を学ぶ人が増えています。言葉を学ぶことは、文化や考え方を理解するためにも役立ちます。','外国語を学ぶことの利点は何ですか。',['文化や考え方を理解できる','旅行に行かなくてよい','仕事をしなくてよい'],0],
+N2:['仕事の効率を上げるためには、単に時間を短くするだけでは不十分だ。作業の目的を明確にし、優先順位を決めることが重要である。','効率を上げるために重要なことは何ですか。',['すべての作業を急ぐ','目的と優先順位を明確にする','休みをなくす'],1],
+N1:['情報が豊富な時代において、知識を得ること自体は容易になった。しかし、情報の信頼性を見極め、自らの判断に結びつける能力は、依然として重要である。','筆者が重要だと述べている能力は何ですか。',['情報を多く集めること','情報の信頼性を判断すること','情報をすべて暗記すること'],1]
+};
 
-let examQs=[],examI=0,score=0,timeLeft=900,timerInterval=null;
-function startExam(){let l=document.getElementById("examLevel").value;examQs=questionBank[l].map(q=>q);examI=0;score=0;timeLeft=900;document.getElementById("examResult").classList.add("hidden");document.getElementById("examQuestion").classList.remove("hidden");renderExamQ();clearInterval(timerInterval);timerInterval=setInterval(()=>{timeLeft--;document.getElementById("timer").textContent=Math.floor(timeLeft/60).toString().padStart(2,"0")+":"+String(timeLeft%60).padStart(2,"0");if(timeLeft<=0)finishExam()},1000)}
-function renderExamQ(){if(examI>=examQs.length){finishExam();return}let q=examQs[examI];document.getElementById("examProgress").textContent=`Soal ${examI+1} dari ${examQs.length}`;document.getElementById("examQuestion").innerHTML=`<div class="question">${q[0]}</div><p>${q[1]}</p><div class="quiz-options">${q[2].map((o,i)=>`<button onclick="answerExam(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}</div><p>Jawaban benar akan menambah skor. Pilih satu jawaban.</p>`}
-function answerExam(i){if(i===examQs[examI][3])score++;examI++;renderExamQ()}
-function finishExam(){clearInterval(timerInterval);document.getElementById("examQuestion").classList.add("hidden");let r=document.getElementById("examResult");r.classList.remove("hidden");let pct=Math.round(score/examQs.length*100);r.innerHTML=`<h2>Hasil Simulasi</h2><div class="jp">${score}/${examQs.length} · ${pct}%</div><p>${pct>=70?"Bagus! Terus tingkatkan kemampuanmu.":"Tetap semangat. Pelajari kembali modul dan coba lagi."}</p><button class="btn primary" onclick="startExam()">Ulangi simulasi</button>`;document.getElementById("examProgress").textContent="Ujian selesai";document.getElementById("timer").textContent="Selesai"}
-document.getElementById("startExam").onclick=startExam;const n5Items=["Hiragana bisa dibaca tanpa tabel","Katakana bisa dibaca tanpa tabel","Memahami partikel は・が・を・に・で","Bisa membuat kalimat ます dan negatif","Bisa mengubah kata kerja ke bentuk lampau","Memahami kata sifat い dan な","Menguasai angka, tanggal, dan waktu dasar","Bisa memahami bacaan pendek N5","Bisa memperkenalkan diri dan bertanya sederhana"];
-let n5Done=JSON.parse(localStorage.getItem("icaN5Done")||"[]");
-function renderN5Checklist(){document.getElementById("n5checklist").innerHTML=n5Items.map((t,i)=>`<label style="display:block;padding:10px;border-bottom:1px solid #eee"><input type="checkbox" ${n5Done.includes(i)?"checked":""} onchange="toggleN5(${i},this.checked)"> ${t}</label>`).join("");document.getElementById("n5progress").textContent=`${n5Done.length}/9 selesai`;}
-function toggleN5(i,v){n5Done=v?[...new Set([...n5Done,i])]:n5Done.filter(x=>x!==i);localStorage.setItem("icaN5Done",JSON.stringify(n5Done));renderN5Checklist();}
-let n5qi=0;const n5quick=[["わたしは水___飲みます。",["を","に","で","が"],0,"を menandai objek."],["毎日、七時___起きます。",["を","に","で","へ"],1,"に dipakai untuk waktu tertentu."],["学校___日本語を勉強します。",["に","で","を","と"],1,"で menandai tempat aktivitas."],["昨日、映画を___。",["見ます","見ました","見ません","見たい"],1,"見ました adalah bentuk lampau."],["この本は___です。",["おもしろい","おもしろく","おもしろかった","おもしろくて"],0,"Kata sifat い diikuti です."],["友だち___行きます。",["と","を","で","が"],0,"と berarti bersama."],["りんごを食べ___です。",["たい","ます","でした","ません"],0,"～たいです menyatakan keinginan."],["あそこに犬が___。",["あります","います","です","します"],1,"います untuk makhluk hidup."],["すみません、もう一度___。",["お願いします","あります","行きます","です"],0,"もう一度お願いします = tolong sekali lagi."],["これはだれ___かばんですか。",["の","を","に","で"],0,"の menunjukkan kepemilikan."]];
-function nextN5Quick(){let q=n5quick[n5qi%n5quick.length];document.getElementById("n5quickQ").textContent=q[0];document.getElementById("n5quickOpts").innerHTML=q[1].map((o,i)=>`<button onclick="checkN5Quick(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join("");document.getElementById("n5quickFeedback").textContent="";n5qi++;}
-function checkN5Quick(i){let q=n5quick[(n5qi-1)%n5quick.length];document.getElementById("n5quickFeedback").textContent=(i===q[2]?"Benar! ":"Belum tepat. Jawaban: "+q[1][q[2]]+". ")+q[3];}
-renderN5Checklist();nextN5Quick();
+function showReading(){
+ let l=document.getElementById('readingLevel').value,d=readingData[l];
+ document.getElementById('readingText').innerHTML='<h3>文章</h3><p>'+d[0]+'</p>';
+ document.getElementById('readingQuestion').innerHTML='<h3>'+d[1]+'</h3>'+d[2].map((x,i)=>`<label><input type="radio" name="read" value="${i}">${x}</label>`).join('');
+}
+showReading();
 
-const roadData={
-N5:{title:"N5 — Pemula Dasar",goal:"Memahami ungkapan sehari-hari, kalimat sederhana, dan bacaan pendek dengan kosakata serta kanji dasar.",topics:[
-["Hiragana & Katakana","Baca dan tulis 46 kana dasar, dakuten, handakuten, kombinasi yōon, sokuon っ, vokal panjang."],
-["Kalimat nominal","NはNです／ではありません／でした／じゃありませんでした; pertanyaan dengan か."],
-["Partikel inti","は topik, が subjek, を objek, に waktu/tujuan, で lokasi aktivitas, へ arah, と bersama, も juga, の kepemilikan."],
-["Kata kerja sopan","ます・ません・ました・ませんでした; kelompok kata kerja dan kata kerja tidak beraturan する・来る."],
-["Kata sifat & deskripsi","い-adjective dan な-adjective; bentuk negatif/lampau; すき・きらい・じょうず・へた."],
-["Angka, waktu & tempat","Angka, jam, tanggal, hari, frekuensi; ここ・そこ・あそこ・どこ; これ・それ・あれ."],
-["Pola penting","～たいです ingin; ～てください permintaan; ～てもいい izin; ～てはいけません larangan; ～から sebab dasar."],
-["Bacaan & percakapan","Perkenalan, keluarga, rutinitas, belanja, arah, jadwal, undangan, pesan singkat."]
-]},
-N4:{title:"N4 — Pemula Lanjut",goal:"Memahami percakapan sehari-hari yang lebih luas dan teks sederhana dengan struktur kalimat lebih beragam.",topics:[
-["Bentuk biasa (普通形)","だ／じゃない／だった／じゃなかった; bentuk kamus, ない, た, dan penggunaannya dalam percakapan."],
-["Bentuk て lanjutan","～てみる mencoba; ～ておく persiapan; ～てしまう selesai/tidak sengaja; ～てから setelah."],
-["Pengalaman & harapan","～たことがある pernah; ～つもり rencana; ～と思う berpendapat; ～たいと思う ingin."],
-["Kewajiban & izin","～なければならない harus; ～なくてもいい tidak perlu; ～てもいい boleh; ～てはいけない tidak boleh."],
-["Perbandingan & pilihan","～より lebih; ～ほど～ない tidak se…; ～のほうが lebih; ～か～ atau."],
-["Kondisional dasar","～と akibat otomatis; ～たら jika/setelah; ～なら kalau konteksnya; ～ても meskipun."],
-["Memberi & menerima","あげる・くれる・もらう serta ～てあげる／くれる／もらう."],
-["Kanji & bacaan","Target pengenalan sekitar 300 kanji secara bertahap; membaca pengumuman, email sederhana, cerita pendek."]
-]},
-N3:{title:"N3 — Menengah",goal:"Menangkap inti percakapan dan teks sehari-hari, memahami hubungan ide, alasan, kontras, serta maksud penutur.",topics:[
-["Menghubungkan gagasan","～し～し; ～ために tujuan/sebab; ～ので alasan; ～のに kontras; ～一方で di sisi lain."],
-["Niat & perubahan","～ようにする berusaha membiasakan; ～ことにする keputusan pribadi; ～ことになる ketetapan; ～ようになる perubahan kemampuan/kebiasaan."],
-["Penjelasan & dugaan","～そうだ tampaknya/kabar; ～らしい rupanya; ～ようだ seperti; ～みたい informal; ～はずだ seharusnya."],
-["Syarat & batas","～ば; ～場合; ～限り selama; ～さえ～ば asalkan; ～ても tetap/meskipun."],
-["Pasif & kausatif dasar","受身 bentuk pasif; 使役 bentuk menyuruh/membiarkan; penggunaan dalam situasi sosial."],
-["Ungkapan sikap","～べき sebaiknya; ～わけだ berarti/pantas; ～わけではない bukan berarti; ～ことはない tidak perlu."],
-["Kosakata tematik","Pendidikan, pekerjaan, masyarakat, kesehatan, lingkungan, teknologi, opini dan berita sederhana."],
-["Bacaan & listening","Artikel pendek, pengumuman, dialog dengan maksud tersirat sederhana; rangkum gagasan utama."]
-]},
-N2:{title:"N2 — Menengah Atas",goal:"Memahami artikel, berita, penjelasan, dan percakapan alami dengan detail serta sudut pandang penulis.",topics:[
-["Kontras & konsesi","～にもかかわらず meskipun; ～ものの walaupun; ～一方; ～反面 sisi lain; ～とはいえ sekalipun."],
-["Penalaran & kesimpulan","～わけではない; ～に違いない; ～に決まっている; ～ことから; ～以上 (は) karena/sudah."],
-["Formalitas & konteks","～において di; ～に対して terhadap; ～に関して mengenai; ～をめぐって seputar; ～に基づいて berdasarkan."],
-["Kecenderungan & evaluasi","～傾向がある; ～にすぎない hanya; ～わりに meski; ～だけあって memang pantas."],
-["Nuansa verba & ungkapan","Verba majemuk, kolokasi, idiom, kata formal dan perbedaan kata yang mirip."],
-["Kanji & kosakata akademik","Perluas kosakata abstrak tentang ekonomi, kebijakan, lingkungan, budaya, pendidikan, dan kerja."],
-["Membaca cepat","Identifikasi tesis, alasan, contoh, kesimpulan, referensi kata ganti, dan sikap penulis."],
-["Listening tingkat lanjut","Percakapan cepat, rapat, pengumuman, wawancara; catat poin, tujuan, dan perubahan topik."]
-]},
-N1:{title:"N1 — Mahir",goal:"Memahami bahasa Jepang kompleks, abstrak, implisit, dan bernuansa dalam teks serta percakapan tingkat tinggi.",topics:[
-["Grammar bernuansa tinggi","～を余儀なくされる terpaksa; ～に即して sesuai; ～と相まって berpadu; ～をものともせず tanpa gentar; ～にたえる layak."],
-["Sikap & implikasi","～にほかならない tidak lain; ～とはいえ; ～かねない berpotensi; ～ずにはおかない pasti menimbulkan; ～に越したことはない."],
-["Register formal & sastra","Bahasa editorial, akademik, laporan, pidato, ungkapan formal dan konstruksi tertulis."],
-["Kosakata abstrak","Politik publik, filsafat, ekonomi, sains, budaya, etika, kritik, analisis dan idiom."],
-["Kanji tingkat tinggi","Perluasan pengenalan sekitar 2.000 kanji umum secara bertahap; fokus komponen, bacaan, dan kosakata."],
-["Membaca argumentatif","Teks panjang; bandingkan argumen, temukan asumsi, inferensi, nada, dan tujuan penulis."],
-["Listening autentik","Diskusi panel, kuliah, berita, debat; tangkap detail, maksud implisit, dan hubungan pembicara."],
-["Strategi ujian","Kelola waktu, eliminasi distraktor, tandai soal sulit, dan evaluasi kesalahan berdasarkan kategori."]
-]}};
-function renderRoadmap(level){const d=roadData[level];document.getElementById("roadmapContent").innerHTML=`<span class="tag">${level} STUDY PATH</span><h2>${d.title}</h2><p>${d.goal}</p><div class="cards">${d.topics.map((t,i)=>`<article class="card"><span class="tag">TOPIK ${String(i+1).padStart(2,"0")}</span><h3>${t[0]}</h3><p>${t[1]}</p></article>`).join("")}</div><p><b>Rekomendasi:</b> pelajari satu topik, tulis 5 contoh kalimat sendiri, lalu kerjakan simulasi level ${level}.</p>`;}
+function checkReading(){
+ let a=document.querySelector('input[name="read"]:checked');
+ document.getElementById('readingResult').textContent=a&&+a.value===readingData[document.getElementById('readingLevel').value][3]?'Benar!':'Belum tepat. Coba baca kembali teks.';
+}
 
-renderLevels();
-</script></body></html>
+const listeningData={
+N5:['わたしは学生です。毎日学校へ行きます。','この人は学生ですか。',['はい','いいえ'],0],
+N4:['昨日、友達と映画を見ました。とても面白かったです。','昨日何をしましたか。',['本を読みました','映画を見ました'],1],
+N3:['来週の会議は火曜日から木曜日に変更されました。時間は午前十時です。','会議はいつですか。',['火曜日','木曜日','金曜日'],1],
+N2:['この商品は便利ですが、少し値段が高いので、もう少し考えてから買うことにします。','話し手はどうしますか。',['すぐ買う','買わないと決めた','もう少し考える'],2],
+N1:['計画を立てることは重要ですが、状況の変化に応じて柔軟に対応する姿勢も必要です。','話し手の考えは何ですか。',['計画だけを守るべき','計画と柔軟な対応が必要','計画は必要ない'],1]
+};
+
+function showListening(){
+ let l=document.getElementById('listenLevel').value,d=listeningData[l];
+ document.getElementById('listenText').innerHTML='<p>音声を聞いて答えてください。</p>';
+ document.getElementById('listenQuestion').innerHTML='<h3>'+d[1]+'</h3>'+d[2].map((x,i)=>`<label><input type="radio" name="listen" value="${i}">${x}</label>`).join('');
+}
+showListening();
+
+function playAudioSlow(){speak(true)}
+function playAudio(){speak(false)}
+function speak(slow){
+ let text=listeningData[document.getElementById('listenLevel').value][0];
+ let u=new SpeechSynthesisUtterance(text);
+ u.lang='ja-JP';u.rate=slow?.65:1;
+ speechSynthesis.cancel();speechSynthesis.speak(u);
+}
+function checkListening(){
+ let a=document.querySelector('input[name="listen"]:checked');
+ document.getElementById('listenResult').textContent=a&&+a.value===listeningData[document.getElementById('listenLevel').value][3]?'Benar!':'Belum tepat. Dengarkan audio sekali lagi.';
+}
+
+const writingData={
+N5:['Tulislah dalam bahasa Jepang: Saya siswa.','わたしは学生です。'],
+N4:['Tulislah: Saya pernah pergi ke Jepang.','日本へ行ったことがあります。'],
+N3:['Tulislah: Saya belajar supaya tidak lupa.','忘れないように勉強します。'],
+N2:['Tulislah kalimat menggunakan 〜に違いない.','彼は来るに違いない。'],
+N1:['Tulislah kalimat menggunakan 〜を余儀なくされる.','変更を余儀なくされた。']
+};
+
+function showWriting(){
+ document.getElementById('writePrompt').textContent=writingData[document.getElementById('writeLevel').value][0];
+ document.getElementById('writeAnswer').value='';
+}
+showWriting();
+
+function checkWriting(){
+ let l=document.getElementById('writeLevel').value;
+ let a=document.getElementById('writeAnswer').value.trim();
+ document.getElementById('writeResult').innerHTML='Contoh jawaban: <b>'+writingData[l][1]+'</b><br>Bandingkan jawabanmu dengan contoh. Penilaian tulisan masih berupa evaluasi mandiri.';
+}
+
+const quizData={
+N5:[['あ dibaca',['a','i','u'],0],['日本語 artinya',['Bahasa Jepang','Bahasa Inggris','Bahasa Korea'],0],['水 artinya',['Api','Air','Pohon'],1]],
+N4:[['〜たことがある berarti',['Pernah melakukan','Akan melakukan','Tidak melakukan'],0],['準備 artinya',['Persiapan','Pekerjaan','Teman'],0],['〜ながら berarti',['Karena','Sambil','Tetapi'],1]],
+N3:[['〜おかげで berarti',['Berkat','Meskipun','Sebelum'],0],['確認 artinya',['Konfirmasi','Perubahan','Pengalaman'],0],['〜わけではない berarti',['Tidak berarti bahwa','Pasti','Harus'],0]],
+N2:[['〜に違いない berarti',['Mungkin','Pasti','Tidak mungkin'],1],['環境 artinya',['Lingkungan','Sistem','Hasil'],0],['〜ものの berarti',['Walaupun','Karena','Sehingga'],0]],
+N1:[['〜を余儀なくされる berarti',['Terpaksa','Sangat','Mungkin'],0],['曖昧 artinya',['Jelas','Ambigu','Tepat'],1],['〜を禁じ得ない berarti',['Tidak dapat menahan','Tidak ingin','Harus'],0]]
+};
+
+function showQuiz(){
+ let l=document.getElementById('quizLevel').value;
+ document.getElementById('quizQuestions').innerHTML=quizData[l].map((q,i)=>
+ `<div class="question"><b>${i+1}. ${q[0]}</b>${q[1].map((x,j)=>`<label><input type="radio" name="q${i}" value="${j}">${x}</label>`).join('')}</div>`).join('');
+}
+showQuiz();
+
+function gradeQuiz(){
+ let l=document.getElementById('quizLevel').value,d=quizData[l],score=0;
+ d.forEach((q,i)=>{let a=document.querySelector(`input[name="q${i}"]:checked`);if(a&&+a.value===q[2])score++});
+ document.getElementById('quizResult').textContent=`Nilai: ${score}/${d.length} (${Math.round(score/d.length*100)}%)`;
+ complete('Kuis '+l);
+}
+
+let seconds=900,timerInterval=null,examStarted=false;
+
+function startExam(){
+ clearInterval(timerInterval);
+ seconds=900;examStarted=true;
+ document.getElementById('examResult').textContent='';
+ let l=document.getElementById('examLevel').value;
+ let d=quizData[l];
+ document.getElementById('examQuestions').innerHTML=d.map((q,i)=>
+ `<div class="question"><b>${i+1}. ${q[0]}</b>${q[1].map((x,j)=>`<label><input type="radio" name="e${i}" value="${j}">${x}</label>`).join('')}</div>`).join('');
+ timerInterval=setInterval(()=>{
+  seconds--;
+  document.getElementById('timer').textContent='Waktu: '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+  if(seconds<=0)finishExam();
+ },1000);
+}
+
+function finishExam(){
+ if(!examStarted)return;
+ clearInterval(timerInterval);examStarted=false;
+ let l=document.getElementById('examLevel').value,d=quizData[l],score=0;
+ d.forEach((q,i)=>{let a=document.querySelector(`input[name="e${i}"]:checked`);if(a&&+a.value===q[2])score++});
+ document.getElementById('examResult').textContent=`Ujian selesai. Nilai latihan: ${score}/${d.length} (${Math.round(score/d.length*100)}%). Ini simulasi mini, bukan prediksi resmi kelulusan JLPT.`;
+ complete('Simulasi '+l);
+}
+
+let done=JSON.parse(localStorage.getItem('icaDone')||'[]');
+
+function complete(x){
+ if(!done.includes(x))done.push(x);
+ localStorage.setItem('icaDone',JSON.stringify(done));
+ updateProgress();
+}
+
+function updateProgress(){
+ document.getElementById('progress').textContent=done.length+' aktivitas selesai';
+ document.getElementById('bar').value=Math.min(done.length*10,100);
+}
+updateProgress();
+</script>
+
+</body>
+</html>
