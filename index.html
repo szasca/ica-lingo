@@ -3,9 +3,34 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ICA LINGO — Multi Language Academy</title>
+ <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦊</text></svg>">
 <style>
 :root{--purple:#7357d8;--pink:#f3a6c7;--peach:#fff0e8;--ink:#30284b;--muted:#756d86;--white:#fff;--line:#eee7f8;--soft:#f8f4ff}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fffafc}header{height:74px;display:flex;align-items:center;justify-content:space-between;padding:0 5.5%;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 4px 20px #39215b0c}.logo{font-weight:900;font-size:23px;letter-spacing:.5px;color:var(--purple)}.logo span{color:#e88db7}nav{display:flex;gap:8px;align-items:center}nav button{border:0;background:transparent;color:#635b77;padding:11px 13px;border-radius:12px;font-weight:700;cursor:pointer}nav button.active,nav button:hover{background:#f1eaff;color:var(--purple)}.menu{display:none}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fffafc}header{height:74px;display:flex;align-items:center;justify-content:space-between;padding:0 5.5%;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 4px 20px #39215b0c}.logo{
+  font-weight:900;
+  font-size:23px;
+  letter-spacing:.5px;
+  color:var(--purple);
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+
+.logo span:not(.fox-logo){
+  color:#e88db7;
+}
+
+.fox-logo{
+  font-size:35px;
+  margin-right:5px;
+  display:inline-block;
+  filter:drop-shadow(0 3px 5px #f3a6c755);
+  transition:transform .3s ease;
+}
+
+.fox-logo:hover{
+  transform:scale(1.15) rotate(-8deg);
+}nav{display:flex;gap:8px;align-items:center}nav button{border:0;background:transparent;color:#635b77;padding:11px 13px;border-radius:12px;font-weight:700;cursor:pointer}nav button.active,nav button:hover{background:#f1eaff;color:var(--purple)}.menu{display:none}
 main{max-width:1200px;margin:auto;padding:28px 22px 60px}.page{display:none}.page.active{display:block}
 .hero{background:linear-gradient(115deg,#fff0e8,#f7eaff 70%,#fbe6f1);border-radius:30px;padding:54px 5%;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;min-height:380px}.eyebrow{color:#9c6bc7;font-weight:800;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.08;margin:15px 0;color:#33264f}.hero h1 em{font-style:normal;color:#d97ea9}.hero p{color:#71677e;font-size:17px;line-height:1.7;max-width:520px}.btn{border:0;border-radius:14px;background:var(--purple);color:white;font-weight:800;padding:14px 22px;cursor:pointer;box-shadow:0 7px 18px #7357d833}.btn.secondary{background:#fff;color:var(--purple);box-shadow:none;border:1px solid var(--line)}.fox{font-size:150px;text-align:center;filter:drop-shadow(0 18px 12px #9a6a8b20)}.hero-art{background:#ffffff90;border-radius:28px;min-height:260px;display:flex;align-items:center;justify-content:center;position:relative}.bubble{position:absolute;background:white;padding:12px 16px;border-radius:16px;font-weight:800;color:var(--purple);box-shadow:0 8px 20px #8d6bb522}.bubble.one{top:22px;left:20px}.bubble.two{bottom:20px;right:18px}
 .section-title{display:flex;justify-content:space-between;align-items:end;margin:34px 0 18px}.section-title h2{margin:0;font-size:27px}.section-title p{margin:7px 0 0;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 25px #3b235a08}.card h3{margin:8px 0}.card p{color:var(--muted);line-height:1.55}.card .emoji{font-size:28px}.language-mark{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,#f5edff,#fff0f6);border:1px solid #eadcf8;border-radius:14px;padding:8px 12px;font-weight:900;color:#7357d8;font-size:14px;letter-spacing:1px}.language-mark .flag{display:block;width:34px;height:24px;object-fit:cover;border-radius:4px;box-shadow:0 1px 3px #0002;line-height:1;letter-spacing:0}.language-mark .code{min-width:27px}.pill{display:inline-block;background:#f5edff;color:#7956c5;padding:6px 10px;border-radius:99px;font-size:12px;font-weight:800}
@@ -14,7 +39,12 @@ h2,h3{color:var(--ink)}.panel{background:#fff;border:1px solid var(--line);borde
 </style>
 </head>
 <body>
-<header><div class="logo">ICA <span>LINGO</span> 🦊</div><button class="menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+<header>
+<div class="logo">
+  <span class="fox-logo">🦊</span>
+  ICA <span>LINGO</span>
+</div>
+<button class="menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
 <nav id="nav"><button class="active" data-page="home" onclick="go('home')">Beranda</button><button data-page="languages" onclick="go('languages')">Pilih Bahasa</button></nav></header>
 <main>
 <section class="page active" id="home"><div class="hero"><div><div class="eyebrow">MULTI LANGUAGE LEARNING ACADEMY • 6 BAHASA</div><h1>Belajar bahasa.<br><em>Buka duniamu.</em></h1><p>Pilih bahasa yang ingin kamu pelajari: Jepang, Korea, Mandarin, Inggris, Jerman, atau Arab. Belajar bertahap ditemani rubah kecil ICA LINGO.</p><button class="btn" onclick="go('languages')">Pilih bahasa →</button> <button class="btn secondary" onclick="go('japanese')">Akademi Jepang</button></div><div class="hero-art"><span class="bubble one">こんにちは！</span><div class="fox">🦊</div><span class="bubble two">一緒に勉強しよう！</span></div></div>
