@@ -2,30 +2,48 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ICA LINGO — Japanese Academy</title>
+<title>ICA LINGO — Multi Language Academy</title>
 <style>
 :root{--purple:#7357d8;--pink:#f3a6c7;--peach:#fff0e8;--ink:#30284b;--muted:#756d86;--white:#fff;--line:#eee7f8;--soft:#f8f4ff}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fffafc}header{height:74px;display:flex;align-items:center;justify-content:space-between;padding:0 5.5%;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 4px 20px #39215b0c}.logo{font-weight:900;font-size:23px;letter-spacing:.5px;color:var(--purple)}.logo span{color:#e88db7}nav{display:flex;gap:8px;align-items:center}nav button{border:0;background:transparent;color:#635b77;padding:11px 13px;border-radius:12px;font-weight:700;cursor:pointer}nav button.active,nav button:hover{background:#f1eaff;color:var(--purple)}.menu{display:none}
 main{max-width:1200px;margin:auto;padding:28px 22px 60px}.page{display:none}.page.active{display:block}
 .hero{background:linear-gradient(115deg,#fff0e8,#f7eaff 70%,#fbe6f1);border-radius:30px;padding:54px 5%;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;min-height:380px}.eyebrow{color:#9c6bc7;font-weight:800;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.08;margin:15px 0;color:#33264f}.hero h1 em{font-style:normal;color:#d97ea9}.hero p{color:#71677e;font-size:17px;line-height:1.7;max-width:520px}.btn{border:0;border-radius:14px;background:var(--purple);color:white;font-weight:800;padding:14px 22px;cursor:pointer;box-shadow:0 7px 18px #7357d833}.btn.secondary{background:#fff;color:var(--purple);box-shadow:none;border:1px solid var(--line)}.fox{font-size:150px;text-align:center;filter:drop-shadow(0 18px 12px #9a6a8b20)}.hero-art{background:#ffffff90;border-radius:28px;min-height:260px;display:flex;align-items:center;justify-content:center;position:relative}.bubble{position:absolute;background:white;padding:12px 16px;border-radius:16px;font-weight:800;color:var(--purple);box-shadow:0 8px 20px #8d6bb522}.bubble.one{top:22px;left:20px}.bubble.two{bottom:20px;right:18px}
-.section-title{display:flex;justify-content:space-between;align-items:end;margin:34px 0 18px}.section-title h2{margin:0;font-size:27px}.section-title p{margin:7px 0 0;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 25px #3b235a08}.card h3{margin:8px 0}.card p{color:var(--muted);line-height:1.55}.card .emoji{font-size:28px}.pill{display:inline-block;background:#f5edff;color:#7956c5;padding:6px 10px;border-radius:99px;font-size:12px;font-weight:800}
+.section-title{display:flex;justify-content:space-between;align-items:end;margin:34px 0 18px}.section-title h2{margin:0;font-size:27px}.section-title p{margin:7px 0 0;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 25px #3b235a08}.card h3{margin:8px 0}.card p{color:var(--muted);line-height:1.55}.card .emoji{font-size:28px}.language-mark{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,#f5edff,#fff0f6);border:1px solid #eadcf8;border-radius:14px;padding:8px 12px;font-weight:900;color:#7357d8;font-size:14px;letter-spacing:1px}.language-mark .flag{display:block;width:34px;height:24px;object-fit:cover;border-radius:4px;box-shadow:0 1px 3px #0002;line-height:1;letter-spacing:0}.language-mark .code{min-width:27px}.pill{display:inline-block;background:#f5edff;color:#7956c5;padding:6px 10px;border-radius:99px;font-size:12px;font-weight:800}
 h2,h3{color:var(--ink)}.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;margin:18px 0}.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:16px 0}.toolbar label{font-weight:800}.toolbar select,.toolbar input{border:1px solid #ded4ee;border-radius:12px;padding:12px;background:#fff;color:var(--ink);font-size:15px;min-width:180px}.kana-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:10px}.kana{border:1px solid #eee5f8;border-radius:13px;background:#fff;padding:12px 5px;text-align:center;cursor:pointer}.kana:hover,.kana.selected{border-color:var(--purple);background:#f4edff}.kana b{color:#33264f;font-size:29px;display:block;font-family:"Yu Gothic","Meiryo","MS Gothic","Noto Sans JP","Noto Sans CJK JP",sans-serif}.kana small{color:var(--muted);display:block;margin-top:5px}.writing-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}.character-display{background:linear-gradient(135deg,#fff1e9,#f4eaff);border-radius:22px;min-height:260px;display:flex;align-items:center;justify-content:center;flex-direction:column}.character-display .big{font-size:110px;line-height:1.1;font-family:"Yu Gothic","Meiryo","MS Gothic","Noto Sans JP","Noto Sans CJK JP",sans-serif}.character-display .romaji{font-size:20px;font-weight:800;color:var(--purple)}canvas{width:100%;height:260px;border:2px dashed #d9c9ee;border-radius:18px;background:#fff;touch-action:none;cursor:crosshair}.hint{color:var(--muted);font-size:13px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:500px}td,th{border:1px solid var(--line);padding:12px;text-align:center}#kanjiTable td:first-child{font-family:"Yu Gothic","Meiryo","MS Gothic","Noto Sans JP","Noto Sans CJK JP",sans-serif}th{background:#f4edff}footer{text-align:center;padding:28px;color:#91889e}
 @media(max-width:800px){header{padding:0 18px}.menu{display:block;background:#f1eaff;border:0;border-radius:10px;padding:9px}nav{display:none;position:absolute;top:74px;left:0;right:0;background:white;padding:12px;flex-wrap:wrap;box-shadow:0 8px 20px #0001}nav.open{display:flex}nav button{flex:1 1 28%}.hero{grid-template-columns:1fr;padding:32px 25px}.fox{font-size:105px}.cards{grid-template-columns:1fr}.writing-layout{grid-template-columns:1fr}.section-title{display:block}}
 </style>
 </head>
 <body>
 <header><div class="logo">ICA <span>LINGO</span> 🦊</div><button class="menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
-<nav id="nav"><button class="active" data-page="home">Beranda</button><button data-page="kana">Hiragana</button><button data-page="katakana">Katakana</button><button data-page="kanji">Kanji</button><button data-page="course">Modul JLPT</button><button data-page="writing">Latihan Menulis</button><button data-page="quiz">Kuis</button></nav></header>
+<nav id="nav"><button class="active" data-page="home" onclick="go('home')">Beranda</button><button data-page="languages" onclick="go('languages')">Pilih Bahasa</button></nav></header>
 <main>
-<section class="page active" id="home"><div class="hero"><div><div class="eyebrow">JAPANESE LEARNING ACADEMY • N5–N1</div><h1>Belajar Jepang.<br><em>Buka duniamu.</em></h1><p>Mulai dari huruf pertama sampai persiapan JLPT. Belajar dengan materi, latihan interaktif, dan rubah kecil yang menemanimu.</p><button class="btn" onclick="go('course')">Mulai belajar →</button> <button class="btn secondary" onclick="go('writing')">Latihan huruf</button></div><div class="hero-art"><span class="bubble one">こんにちは！</span><div class="fox">🦊</div><span class="bubble two">一緒に勉強しよう！</span></div></div>
+<section class="page active" id="home"><div class="hero"><div><div class="eyebrow">MULTI LANGUAGE LEARNING ACADEMY • 6 BAHASA</div><h1>Belajar bahasa.<br><em>Buka duniamu.</em></h1><p>Pilih bahasa yang ingin kamu pelajari: Jepang, Korea, Mandarin, Inggris, Jerman, atau Arab. Belajar bertahap ditemani rubah kecil ICA LINGO.</p><button class="btn" onclick="go('languages')">Pilih bahasa →</button> <button class="btn secondary" onclick="go('japanese')">Akademi Jepang</button></div><div class="hero-art"><span class="bubble one">こんにちは！</span><div class="fox">🦊</div><span class="bubble two">一緒に勉強しよう！</span></div></div>
 <div class="section-title"><div><h2>Jelajahi pembelajaran</h2><p>Pilih bagian yang ingin kamu pelajari hari ini.</p></div></div><div class="cards"><div class="card"><span class="emoji">あ</span><h3>Hiragana & Katakana</h3><p>Kenali semua huruf, romaji, dakuten, handakuten, dan kombinasi yōon.</p><button class="btn secondary" onclick="go('kana')">Buka tabel</button></div><div class="card"><span class="emoji">漢</span><h3>Kanji JLPT</h3><p>Belajar kanji bertahap menurut level N5 sampai N1, dengan bacaan dan arti.</p><button class="btn secondary" onclick="go('kanji')">Belajar Kanji</button></div><div class="card"><span class="emoji">✍️</span><h3>Latihan Menulis</h3><p>Pilih jenis huruf, pilih karakter, lihat contoh dan berlatih menulis di papan.</p><button class="btn secondary" onclick="go('writing')">Mulai latihan</button></div></div></section>
+<section class="page" id="japanese"><div class="section-title"><div><span class="pill">🇯🇵 Japanese Academy · JLPT N5–N1</span><h1>Akademi Bahasa Jepang</h1><p>Seluruh fitur belajar Jepang yang sudah ada tetap tersedia di dalam sub-menu ini.</p></div></div><div class="cards"><div class="card"><span class="emoji">あ</span><h3>Hiragana</h3><p>Tabel huruf dasar, dakuten, handakuten dan yōon.</p><button class="btn secondary" onclick="go('kana')">Buka Hiragana</button></div><div class="card"><span class="emoji">ア</span><h3>Katakana</h3><p>Tabel karakter dan kelompok bunyi Katakana.</p><button class="btn secondary" onclick="go('katakana')">Buka Katakana</button></div><div class="card"><span class="emoji">漢</span><h3>Kanji JLPT N5–N1</h3><p>Karakter, bacaan dan arti berdasarkan level.</p><button class="btn secondary" onclick="go('kanji')">Belajar Kanji</button></div><div class="card"><span class="emoji">📚</span><h3>Modul JLPT N5–N1</h3><p>Materi bertingkat, contoh, latihan dan simulasi ujian dengan timer.</p><button class="btn secondary" onclick="go('course')">Buka Modul JLPT</button></div><div class="card"><span class="emoji">✍️</span><h3>Latihan Menulis</h3><p>Pilih Hiragana, Katakana atau Kanji; tampilkan contoh dan latihan di canvas.</p><button class="btn secondary" onclick="go('writing')">Mulai Menulis</button></div><div class="card"><span class="emoji">🎯</span><h3>Kuis Kana</h3><p>Latihan mengenali karakter dan romaji secara cepat.</p><button class="btn secondary" onclick="go('quiz')">Mulai Kuis</button></div></div><button class="btn secondary" onclick="go('languages')">← Kembali ke pilihan bahasa</button></section>
 <section class="page" id="kana"><h1>Tabel Hiragana</h1><p>Huruf, romaji, dakuten, handakuten, dan kombinasi yōon.</p><div id="hiraganaTables"></div></section>
 <section class="page" id="katakana"><h1>Tabel Katakana</h1><p>Huruf, romaji, dakuten, handakuten, dan kombinasi yōon.</p><div id="katakanaTables"></div></section>
 <section class="page" id="kanji"><h1>Kanji JLPT N5–N1</h1><p>Daftar latihan belajar per level. Daftar ini merupakan materi persiapan, bukan daftar resmi eksklusif JLPT.</p><div class="toolbar"><label>Level:</label><select id="kanjiLevel" onchange="renderKanji()"><option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option></select></div><div id="kanjiTable" class="table-wrap"></div></section>
 <section class="page" id="course"><h1>Modul Pembelajaran JLPT N5–N1</h1><p>Pilih level untuk membuka materi bertahap. Setiap modul berisi ringkasan, contoh, dan minimal lima latihan.</p><div class="toolbar"><label>Level:</label><select id="courseLevel"><option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option></select><button class="btn" onclick="showCourse()">Tampilkan modul</button></div><div id="courseContent"></div><div class="panel"><h2>Simulasi Ujian JLPT</h2><p>Simulasi memakai perkiraan komposisi jumlah soal dan durasi JLPT. Timer dimulai saat START UJIAN ditekan. Jumlah soal asli dapat bervariasi; bank soal demo di versi ini masih memakai contoh yang diulang, bukan bank soal resmi.</p><div class="panel" id="examBreakdown"></div><div class="toolbar"><label>Level ujian:</label><select id="examLevel"><option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option></select><span class="pill" id="examDuration">Pilih level untuk melihat jumlah soal dan waktu</span></div><button class="btn" id="startExam" onclick="startExam()">START UJIAN</button><div id="examArea" style="display:none"><h3>Waktu tersisa: <span id="timer">25:00</span></h3><div id="examQuestions"></div><button class="btn" onclick="submitExam()">Kumpulkan Jawaban</button></div><p id="examResult"></p></div></section>
 <section class="page" id="writing"><h1>Latihan Menulis Huruf Jepang</h1><p>Pilih jenis huruf terlebih dahulu. Daftar karakter akan menyesuaikan jenis yang dipilih dan karakter pilihan akan tampil di layar.</p><div class="panel"><div class="toolbar"><label for="writeType">Pilih karakter:</label><select id="writeType"><option value="hiragana">Hiragana</option><option value="katakana">Katakana</option><option value="kanji">Kanji</option></select><label for="writeLevel" id="levelLabel">Jenis huruf:</label><select id="writeLevel"><option value="all">Semua kelompok</option><option value="basic">Dasar</option><option value="dakuten">Dakuten & Handakuten</option><option value="yoon">Yōon / kombinasi</option></select><label for="writeChar">Pilih karakter:</label><select id="writeChar"></select></div><div class="writing-layout"><div class="character-display"><div class="big" id="chosenCharacter">あ</div><div class="romaji" id="chosenReading">a</div><p id="chosenMeaning">Hiragana • karakter dasar</p></div><div><h3>Area latihan</h3><canvas id="drawCanvas" width="700" height="300"></canvas><div class="toolbar"><button class="btn secondary" onclick="clearCanvas()">Hapus</button><button class="btn secondary" onclick="showGuide()">Tampilkan contoh</button></div><p class="hint">Gunakan mouse, stylus, atau jari pada layar sentuh untuk menulis. Ini papan latihan bebas, belum menilai urutan goresan otomatis.</p><div id="guide" class="hint"></div></div></div></div></section>
 <section class="page" id="quiz"><h1>Kuis Cepat Kana</h1><div class="panel"><p id="quizQuestion">Apa romaji dari karakter か?</p><div class="toolbar"><button class="btn secondary" onclick="answerQuiz('ka')">ka</button><button class="btn secondary" onclick="answerQuiz('sa')">sa</button><button class="btn secondary" onclick="answerQuiz('na')">na</button></div><p id="quizResult"></p><button class="btn" onclick="newQuiz()">Soal berikutnya</button></div></section>
-</main><footer>ICA LINGO Japanese Academy · Belajar bertahap N5–N1 🦊</footer>
+
+<section class="page" id="languages"><h1>Belajar 6 Bahasa dalam Satu Website 🌍</h1><p>Pilih bahasa yang ingin kamu mulai. Materi Jepang yang sudah tersedia tetap dipertahankan; bahasa lainnya dibuka dengan jalur pemula dan akan dikembangkan bertahap.</p><div class="cards">
+<div class="card"><div class="language-mark"><span class="code">JP</span><svg class="flag" viewBox="0 0 60 40" role="img" aria-label="Bendera Jepang"><rect width="60" height="40" fill="#fff"/><circle cx="30" cy="20" r="12" fill="#bc002d"/></svg></div><h3>Bahasa Jepang</h3><p>Hiragana, Katakana, Kanji, materi JLPT N5–N1, latihan menulis, kuis dan simulasi.</p><button class="btn" onclick="go('japanese')">Masuk Akademi Jepang</button></div>
+<div class="card"><div class="language-mark"><span class="code">KR</span><svg class="flag" viewBox="0 0 60 40" role="img" aria-label="Bendera Korea Selatan"><rect width="60" height="40" fill="#fff"/><g transform="translate(30 20)"><path d="M0-8A8 8 0 0 1 0 8A4 4 0 0 1 0 0A4 4 0 0 0 0-8" fill="#cd2e3a"/><path d="M0 8A8 8 0 0 1 0-8A4 4 0 0 1 0 0A4 4 0 0 0 0 8" fill="#0047a0"/></g><g stroke="#111" stroke-width="2"><path d="M7 7h12m-12 3h12m-12 3h12M41 27h12m-12 3h12m-12 3h12M7 27h12m-12 3h12m-12 3h12M41 7h12m-12 3h12m-12 3h12"/></g></svg></div><h3>Bahasa Korea</h3><p>Mulai dari Hangul, bunyi huruf, salam, kosakata dan tata bahasa dasar. Jalur lanjutan menuju TOPIK.</p><button class="btn" onclick="openLanguagePractice('korean')">Mulai Korea</button></div>
+<div class="card"><div class="language-mark"><span class="code">CN</span><svg class="flag" viewBox="0 0 60 40" role="img" aria-label="Bendera Tiongkok"><rect width="60" height="40" fill="#de2910"/><g fill="#ffde00"><path d="M10 4l2.2 6.8 7.2 0-5.8 4.2 2.2 6.8-5.8-4.2-5.8 4.2 2.2-6.8-5.8-4.2h7.2z"/><circle cx="24" cy="6" r="1.7"/><circle cx="29" cy="11" r="1.7"/><circle cx="29" cy="18" r="1.7"/><circle cx="24" cy="23" r="1.7"/></g></svg></div><h3>Bahasa Mandarin</h3><p>Pinyin, empat nada, Hanzi dasar, salam, angka dan pengenalan jalur HSK.</p><button class="btn" onclick="openLanguagePractice('chinese')">Mulai Mandarin</button></div>
+<div class="card"><div class="language-mark"><span class="code">EN</span><svg class="flag" viewBox="0 0 60 40" role="img" aria-label="Bendera Britania Raya"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="10"/><path d="M0 0l60 40M60 0L0 40" stroke="#c8102e" stroke-width="4"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="14"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="8"/></svg></div><h3>Bahasa Inggris</h3><p>Alphabet dan bunyi, vocabulary, grammar, percakapan, reading dan jalur CEFR/IELTS/TOEFL.</p><button class="btn" onclick="openLanguagePractice('english')">Mulai Inggris</button></div>
+<div class="card"><div class="language-mark"><span class="code">DE</span><svg class="flag" viewBox="0 0 60 40" role="img" aria-label="Bendera Jerman"><rect width="60" height="13.34" fill="#000"/><rect y="13.33" width="60" height="13.34" fill="#dd0000"/><rect y="26.66" width="60" height="13.34" fill="#ffce00"/></svg></div><h3>Bahasa Jerman</h3><p>Alphabet dan pelafalan, salam, artikel der/die/das, kosakata serta level CEFR A1–C2.</p><button class="btn" onclick="openLanguagePractice('german')">Mulai Jerman</button></div>
+<div class="card"><div class="language-mark"><span class="code">AR</span><svg class="flag" viewBox="0 0 60 40" role="img" aria-label="Bendera Arab Saudi"><rect width="60" height="40" fill="#006c35"/><path d="M10 13h38M10 17h38M14 24h32" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M13 29h33" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg></div><h3>Bahasa Arab</h3><p>Huruf Hijaiyah, bentuk huruf, harakat, membaca, kosakata dan dasar tata bahasa.</p><button class="btn" onclick="openLanguagePractice('arabic')">Mulai Arab</button></div>
+</div><div class="panel"><h2>Rute belajar</h2><p>Setiap kelas akan punya modul bertingkat, daftar huruf/aksara, kosakata, contoh kalimat, latihan interaktif, kuis, pelacakan progres dan ujian level. Ini tahap awal multi-bahasa; konten kelas non-Jepang saat ini berupa materi pemula pengantar.</p></div></section>
+<section class="page" id="korean"><h1>🇰🇷 Kelas Bahasa Korea · Pemula</h1><div class="panel"><span class="pill">Tahap 1 · Hangul</span><h2>Kenali huruf Korea</h2><p>Hangul dibentuk dari konsonan dan vokal yang disusun menjadi blok suku kata.</p><div class="kana-grid"><div class="kana"><b>ㄱ</b><small>g/k</small></div><div class="kana"><b>ㄴ</b><small>n</small></div><div class="kana"><b>ㄷ</b><small>d/t</small></div><div class="kana"><b>ㄹ</b><small>r/l</small></div><div class="kana"><b>ㅁ</b><small>m</small></div><div class="kana"><b>ㅂ</b><small>b/p</small></div><div class="kana"><b>ㅏ</b><small>a</small></div><div class="kana"><b>ㅓ</b><small>eo</small></div><div class="kana"><b>ㅗ</b><small>o</small></div><div class="kana"><b>ㅜ</b><small>u</small></div></div><h3>Salam pertama</h3><p style="font-size:28px">안녕하세요</p><p>Annyeonghaseyo — Halo (sopan)</p><p style="font-size:28px">감사합니다</p><p>Gamsahamnida — Terima kasih</p></div><button class="btn secondary" onclick="go('languages')">← Kembali pilih bahasa</button></section>
+<section class="page" id="chinese"><h1>🇨🇳 Kelas Bahasa Mandarin · Pemula</h1><div class="panel"><span class="pill">Tahap 1 · Pinyin & Nada</span><h2>Belajar bunyi dan nada</h2><p>Mandarin memakai Pinyin untuk membantu membaca bunyi. Nada mengubah makna kata.</p><div class="cards"><div class="card"><h3>mā · nada 1</h3><p>Tinggi dan datar</p></div><div class="card"><h3>má · nada 2</h3><p>Naik</p></div><div class="card"><h3>mǎ · nada 3</h3><p>Turun lalu naik</p></div><div class="card"><h3>mà · nada 4</h3><p>Turun tegas</p></div></div><h3>Salam pertama</h3><p style="font-size:28px">你好</p><p>Nǐ hǎo — Halo</p><p style="font-size:28px">谢谢</p><p>Xièxie — Terima kasih</p><p>Jalur belajar selanjutnya: Pinyin, kosakata HSK 1, pola kalimat dan Hanzi dasar.</p></div><button class="btn secondary" onclick="go('languages')">← Kembali pilih bahasa</button></section>
+<section class="page" id="english"><h1>🇬🇧 Kelas Bahasa Inggris · Pemula</h1><div class="panel"><span class="pill">Tahap 1 · Greetings</span><h2>Salam dan perkenalan</h2><div class="cards"><div class="card"><h3>Hello!</h3><p>Halo!</p></div><div class="card"><h3>Good morning.</h3><p>Selamat pagi.</p></div><div class="card"><h3>How are you?</h3><p>Apa kabar?</p></div><div class="card"><h3>My name is ...</h3><p>Nama saya ...</p></div></div><h3>Contoh dialog</h3><p><b>A:</b> Hello! What is your name?</p><p><b>B:</b> My name is Ana. Nice to meet you.</p><p><b>Arti:</b> Halo! Siapa namamu? — Nama saya Ana. Senang bertemu denganmu.</p><p>Jalur belajar selanjutnya: vocabulary, grammar, listening, speaking, reading dan writing.</p></div><button class="btn secondary" onclick="go('languages')">← Kembali pilih bahasa</button></section>
+<section class="page" id="german"><h1>🇩🇪 Kelas Bahasa Jerman · Pemula</h1><div class="panel"><span class="pill">Tahap 1 · Begrüßungen</span><h2>Salam dasar</h2><div class="cards"><div class="card"><h3>Hallo!</h3><p>Halo!</p></div><div class="card"><h3>Guten Morgen.</h3><p>Selamat pagi.</p></div><div class="card"><h3>Wie geht's?</h3><p>Apa kabar?</p></div><div class="card"><h3>Ich heiße ...</h3><p>Nama saya ...</p></div></div><h3>Contoh dialog</h3><p><b>A:</b> Hallo! Wie heißt du?</p><p><b>B:</b> Ich heiße Anna. Freut mich!</p><p><b>Arti:</b> Halo! Siapa namamu? — Nama saya Anna. Senang bertemu!</p><p>Jalur belajar selanjutnya: pelafalan, kosakata, artikel der/die/das, struktur kalimat dan level CEFR A1–C2.</p></div><button class="btn secondary" onclick="go('languages')">← Kembali pilih bahasa</button></section>
+<section class="page" id="arabic"><h1>🇸🇦 Kelas Bahasa Arab · Pemula</h1><div class="panel"><span class="pill">Tahap 1 · Huruf Hijaiyah</span><h2>Kenali huruf dan harakat</h2><p>Bahasa Arab ditulis dari kanan ke kiri. Huruf dapat berubah bentuk sesuai posisi dalam kata.</p><div class="kana-grid"><div class="kana"><b>ا</b><small>Alif</small></div><div class="kana"><b>ب</b><small>Ba</small></div><div class="kana"><b>ت</b><small>Ta</small></div><div class="kana"><b>ث</b><small>Tsa</small></div><div class="kana"><b>ج</b><small>Jim</small></div><div class="kana"><b>ح</b><small>Ha</small></div><div class="kana"><b>خ</b><small>Kha</small></div><div class="kana"><b>د</b><small>Dal</small></div><div class="kana"><b>ر</b><small>Ra</small></div><div class="kana"><b>س</b><small>Sin</small></div></div><h3>Harakat dasar</h3><p>بَ = ba · بِ = bi · بُ = bu</p><h3>Salam pertama</h3><p style="font-size:28px;direction:rtl">السَّلَامُ عَلَيْكُمْ</p><p>As-salāmu ‘alaikum — Semoga keselamatan tercurah kepadamu.</p><p>Jalur belajar selanjutnya: huruf lengkap, sambung huruf, harakat, membaca kata, kosakata dan dasar nahwu-sharaf.</p></div><button class="btn secondary" onclick="go('languages')">← Kembali pilih bahasa</button></section>
+
+<section class="page" id="languagePractice"><div class="section-title"><div><span class="pill">ICA LINGO · Akademi Multibahasa</span><h1 id="lpTitle">Akademi Bahasa</h1><p>Materi, latihan interaktif, dan simulasi mini dengan skor otomatis.</p></div></div><div class="panel"><div class="toolbar"><label>Bahasa <select id="lpLanguage" onchange="renderLanguagePractice()"><option value="korean">🇰🇷 Korea</option><option value="chinese">🇨🇳 Mandarin</option><option value="english">🇬🇧 Inggris</option><option value="german">🇩🇪 Jerman</option><option value="arabic">🇸🇦 Arab</option></select></label><label>Jalur ujian <select id="lpTrack" onchange="renderLanguagePractice()"></select></label><label>Level <select id="lpLevel" onchange="renderLanguagePractice()"></select></label></div><p id="lpPath"></p></div><div id="lpLesson"></div><div class="panel"><h2>📝 Latihan pemahaman</h2><div id="lpPractice"></div><button class="btn" onclick="checkLPPractice()">Periksa Latihan</button><p id="lpPracticeResult"></p></div><div class="panel"><h2>⏱️ Simulasi ujian</h2><p id="lpMockInfo">Jumlah soal dan waktu akan menyesuaikan jalur ujian serta level yang dipilih.</p><div class="toolbar"><label>Mode ujian <select id="lpMockMode"><option value="full">Simulasi panjang (format latihan)</option><option value="short">Latihan singkat 20 soal</option></select></label><span class="pill" id="lpMockCount">Jumlah soal & waktu menyesuaikan</span></div><button class="btn" onclick="startLPMock()">Mulai Simulasi Ujian</button> <span class="pill" id="lpTimer">10:00</span><div id="lpMock" style="margin-top:15px"></div><button class="btn" id="lpSubmit" style="display:none" onclick="finishLPMock(false)">Kumpulkan Jawaban</button><p id="lpMockResult"></p></div><button class="btn secondary" onclick="go('scriptTables')">🔤 Buka Tabel Huruf & Sistem Tulisan</button> <button class="btn secondary" onclick="go('languages')">← Kembali ke pilihan bahasa</button></section>
+<section class="page" id="scriptTables"><div class="section-title"><div><span class="pill">ICA LINGO · Sistem Tulisan</span><h1>Tabel Huruf & Sistem Tulisan</h1><p>Pilih bahasa untuk melihat huruf, cara baca, dan contoh awal. Tabel ini adalah materi pengenalan; pelafalan dapat berbeda menurut konteks dan aksen.</p></div></div><div class="panel"><div class="toolbar"><label for="scriptLang">Pilih bahasa:</label><select id="scriptLang" onchange="renderScriptTable()"><option value="korean">🇰🇷 Korea · Hangul</option><option value="chinese">🇨🇳 Mandarin · Pinyin & Hanzi</option><option value="english">🇬🇧 Inggris · Alphabet</option><option value="german">🇩🇪 Jerman · Alphabet</option><option value="arabic">🇸🇦 Arab · Hijaiyah</option><option value="japanese">🇯🇵 Jepang · Kana & Kanji</option></select></div><div id="scriptTableContent"></div></div><button class="btn secondary" onclick="go('languages')">← Kembali ke pilihan bahasa</button></section>
+</main><footer>ICA LINGO Multi Language Academy · 6 bahasa dalam satu website 🦊</footer>
 <script>
 const basicRomaji=['a','i','u','e','o','ka','ki','ku','ke','ko','sa','shi','su','se','so','ta','chi','tsu','te','to','na','ni','nu','ne','no','ha','hi','fu','he','ho','ma','mi','mu','me','mo','ya','yu','yo','ra','ri','ru','re','ro','wa','wo','n'];
 const basicHira=['あ','い','う','え','お','か','き','く','け','こ','さ','し','す','せ','そ','た','ち','つ','て','と','な','に','ぬ','ね','の','は','ひ','ふ','へ','ほ','ま','み','む','め','も','や','ゆ','よ','ら','り','る','れ','ろ','わ','を','ん'];
@@ -117,5 +135,439 @@ function startExam(){if(examTimer)clearInterval(examTimer);let level=document.ge
 function formatTime(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
 function submitExam(auto=false){if(!examStarted)return;if(!auto&&!confirm('Yakin ingin menyelesaikan ujian?'))return;clearInterval(examTimer);let score=0,answered=0;activeExamQuestions.forEach((item,i)=>{let a=document.querySelector('input[name="exam'+i+'"]:checked');if(a){answered++;if(a.value==='0')score++;}});let total=activeExamQuestions.length;document.getElementById('examResult').textContent=`Simulasi ${document.getElementById('examLevel').value} selesai. Skor contoh: ${score}/${total} (${Math.round(score/total*100)}%). Terjawab: ${answered}; kosong: ${total-answered}. Ini penilaian latihan sederhana, bukan skala nilai resmi JLPT.`;examStarted=false;document.getElementById('examArea').style.display='none';}
 
+
+// Akademi latihan dan simulasi untuk bahasa selain Jepang
+const lpContent={
+ korean:{name:'Bahasa Korea',levels:[
+ {title:'Hangul & salam',body:'안녕하세요 (Annyeonghaseyo) = Halo. 감사합니다 (Gamsahamnida) = Terima kasih. Hangul menggabungkan konsonan dan vokal dalam blok suku kata.',qs:[['안녕하세요 artinya…','Halo','Terima kasih','Selamat malam',0],['감사합니다 artinya…','Maaf','Terima kasih','Sampai jumpa',1],['ㅏ dibaca…','a','eo','u',0],['ㄴ dibaca…','m','n','g/k',1],['안녕 adalah…','Salam informal','Angka','Nama tempat',0]]},
+ {title:'Perkenalan & kalimat sederhana',body:'저는 학생이에요 (Jeoneun haksaeng-ieyo) = Saya pelajar. 이름이 뭐예요? (Ireumi mwoyeyo?) = Siapa nama Anda?',qs:[['저는 학생이에요 artinya…','Saya pelajar','Saya guru','Saya pulang',0],['이름이 뭐예요? digunakan untuk…','Bertanya nama','Mengucapkan terima kasih','Meminta makan',0],['저는 = …','Saya (topik)','Kamu','Mereka',0],['학교 artinya…','Rumah','Sekolah','Toko',1],['물 artinya…','Air','Buku','Makanan',0]]},
+ {title:'Kata kerja dan rutinitas',body:'저는 매일 공부해요 = Saya belajar setiap hari. 먹어요 = makan, 가요 = pergi, 와요 = datang. Akhiran -아요/-어요 umum digunakan dalam percakapan sopan.',qs:[['공부해요 artinya…','Belajar','Tidur','Pergi',0],['먹어요 artinya…','Minum','Makan','Membaca',1],['가요 artinya…','Datang','Pergi','Bekerja',1],['매일 artinya…','Kemarin','Setiap hari','Besok',1],['와요 artinya…','Datang','Pergi','Melihat',0]]}]},
+ chinese:{name:'Bahasa Mandarin',levels:[
+ {title:'Pinyin, nada & salam',body:'你好 (Nǐ hǎo) = Halo. 谢谢 (Xièxie) = Terima kasih. Mandarin memakai empat nada utama dan nada netral; nada memengaruhi makna kata.',qs:[['你好 artinya…','Halo','Selamat tinggal','Maaf',0],['谢谢 artinya…','Terima kasih','Halo','Nama',0],['Nada 1 biasanya…','Datar dan tinggi','Naik','Turun tegas',0],['Pinyin membantu…','Membaca bunyi Mandarin','Menulis angka','Menerjemahkan otomatis',0],['再见 artinya…','Sampai jumpa','Terima kasih','Selamat pagi',0]]},
+ {title:'Angka & perkenalan',body:'我叫安娜 (Wǒ jiào Ānnà) = Nama saya Anna. 一 yī = satu, 二 èr = dua, 三 sān = tiga. 你叫什么名字？ = Siapa namamu?',qs:[['我叫… artinya…','Saya bernama…','Saya pergi…','Saya makan…',0],['一 dibaca…','yī','èr','sān',0],['二 artinya…','Satu','Dua','Tiga',1],['你 artinya…','Saya','Kamu','Dia',1],['名字 artinya…','Nama','Rumah','Sekolah',0]]},
+ {title:'Kalimat dasar & kata kerja',body:'我是学生 (Wǒ shì xuésheng) = Saya pelajar. 我喜欢茶 (Wǒ xǐhuan chá) = Saya suka teh. 不 bù sering dipakai untuk negasi.',qs:[['我是学生 artinya…','Saya pelajar','Saya guru','Saya suka teh',0],['喜欢 artinya…','Suka','Pergi','Membaca',0],['茶 artinya…','Air','Teh','Buku',1],['不 digunakan untuk…','Negasi','Pertanyaan nama','Menyapa',0],['他 artinya…','Dia (laki-laki)','Kamu','Saya',0]]}]},
+ english:{name:'Bahasa Inggris',levels:[
+ {title:'Greetings & introductions',body:'Hello = Halo. Good morning = Selamat pagi. How are you? = Apa kabar? My name is… = Nama saya… Contoh: “Hello, my name is Ana. Nice to meet you.”',qs:[['“Good morning” artinya…','Selamat pagi','Selamat malam','Sampai jumpa',0],['“How are you?” menanyakan…','Nama','Kabar','Alamat',1],['“My name is…” berarti…','Nama saya…','Saya tinggal…','Saya suka…',0],['“Thank you” artinya…','Maaf','Terima kasih','Halo',1],['“Goodbye” berarti…','Sampai jumpa','Selamat pagi','Tolong',0]]},
+ {title:'Simple present & daily routine',body:'I work every day = Saya bekerja setiap hari. He works = Dia bekerja. Untuk he/she/it, kata kerja simple present umumnya mendapat -s/-es.',qs:[['She ___ English.','study','studies','studying',1],['I ___ every day.','work','works','working',0],['They ___ students.','is','am','are',2],['He ___ coffee.','like','likes','liking',1],['Every day berarti…','Setiap hari','Kemarin','Minggu depan',0]]},
+ {title:'Past tense & conversation',body:'I went to school yesterday = Saya pergi ke sekolah kemarin. Did you…? digunakan untuk pertanyaan lampau; jawaban singkat: Yes, I did / No, I didn’t.',qs:[['Past dari go adalah…','goed','went','gone',1],['Yesterday artinya…','Besok','Hari ini','Kemarin',2],['Did you study? berarti…','Apakah kamu belajar?','Kamu sedang belajar','Kamu akan belajar',0],['Past dari eat adalah…','ate','eated','eats',0],['“No, I didn’t” adalah jawaban…','Ya','Tidak','Mungkin',1]]}]},
+ german:{name:'Bahasa Jerman',levels:[
+ {title:'Begrüßungen & salam',body:'Hallo = Halo. Guten Morgen = Selamat pagi. Danke = Terima kasih. Wie geht es dir? = Apa kabar? Ich heiße… = Nama saya…',qs:[['Hallo artinya…','Halo','Terima kasih','Selamat malam',0],['Danke artinya…','Maaf','Terima kasih','Sampai jumpa',1],['Guten Morgen artinya…','Selamat pagi','Selamat malam','Selamat siang',0],['Ich heiße… berarti…','Saya tinggal…','Nama saya…','Saya belajar…',1],['Wie geht es dir? menanyakan…','Kabar','Nama','Umur',0]]},
+ {title:'Artikel & kalimat sederhana',body:'Bahasa Jerman memiliki artikel der (maskulin), die (feminin/jamak), das (netral). Ich bin Student/in = Saya pelajar. Das ist ein Buch = Itu sebuah buku.',qs:[['Buch biasanya memakai artikel…','der','die','das',2],['Ich bin artinya…','Saya adalah','Saya punya','Saya pergi',0],['Haus berarti…','Rumah','Sekolah','Buku',0],['Danke schön berarti…','Terima kasih banyak','Selamat pagi','Sampai jumpa',0],['Wir artinya…','Saya','Kami/kita','Kamu',1]]},
+ {title:'Kata kerja & rutinitas',body:'Ich lerne Deutsch = Saya belajar bahasa Jerman. gehen = pergi, kommen = datang, essen = makan. Kata kerja berubah mengikuti subjek: ich lerne, du lernst, er/sie lernt.',qs:[['lernen artinya…','Belajar','Makan','Pergi',0],['Ich ___ Deutsch.','lerne','lernst','lernt',0],['du biasanya berpasangan dengan…','lerne','lernst','lernt',1],['gehen artinya…','Datang','Pergi','Tidur',1],['essen artinya…','Makan','Minum','Membaca',0]]}]},
+ arabic:{name:'Bahasa Arab',levels:[
+ {title:'Huruf & harakat dasar',body:'Bahasa Arab ditulis dari kanan ke kiri. Harakat: َ fatḥah = a, ِ kasrah = i, ُ ḍammah = u. بَ = ba, بِ = bi, بُ = bu.',qs:[['Bahasa Arab ditulis dari…','Kiri ke kanan','Kanan ke kiri','Atas ke bawah',1],['بَ dibaca…','ba','bi','bu',0],['بِ dibaca…','ba','bi','bu',1],['ا disebut…','Alif','Ba','Ta',0],['م disebut…','Mim','Nun','Lam',0]]},
+ {title:'Salam & kosakata',body:'السَّلَامُ عَلَيْكُمْ (As-salāmu ‘alaikum) = Semoga keselamatan tercurah kepadamu. شكرًا (Syukran) = Terima kasih. نعم = Ya, لا = Tidak.',qs:[['شكرًا artinya…','Terima kasih','Halo','Tidak',0],['نعم artinya…','Tidak','Ya','Maaf',1],['لا artinya…','Ya','Tidak','Terima kasih',1],['السلام عليكم adalah…','Salam','Nama orang','Angka',0],['كتاب artinya…','Buku','Rumah','Air',0]]},
+ {title:'Kata ganti & kalimat dasar',body:'أنا (ana) = saya. أنتَ (anta) = kamu laki-laki; أنتِ (anti) = kamu perempuan. أنا طالب/طالبة = Saya pelajar (laki-laki/perempuan).',qs:[['أنا artinya…','Saya','Kamu','Dia',0],['أنتَ digunakan untuk…','Kamu laki-laki','Kamu perempuan','Kami',0],['كتاب artinya…','Buku','Air','Sekolah',0],['طالب berarti…','Pelajar laki-laki','Guru','Dokter',0],['مدرسة artinya…','Sekolah','Rumah','Pasar',0]]}]}};
+let lpCurrent=null,lpMockTimer=null,lpMockSecs=600,lpMockData=[];function openLanguagePractice(lang){document.getElementById('lpLanguage').value=lang;go('languagePractice');renderLanguagePractice();}function renderLanguagePractice(){let lang=document.getElementById('lpLanguage').value,level=+document.getElementById('lpLevel').value,d=lpContent[lang],lesson=d.levels[level-1];lpCurrent={lang,level,lesson};document.getElementById('lpTitle').textContent='Akademi '+d.name;document.getElementById('lpPath').textContent='Jalur belajar: '+d.name+' · Level '+level+' dari 3';document.getElementById('lpLesson').innerHTML=`<div class="panel"><span class="pill">Level ${level} · Modul ${level}</span><h2>${lesson.title}</h2><p style="line-height:1.8">${lesson.body}</p><h3>Target belajar</h3><ul><li>Mengenali ungkapan dan kosakata utama.</li><li>Memahami arti serta penggunaannya.</li><li>Mengerjakan latihan dan simulasi level.</li></ul></div>`;document.getElementById('lpPractice').innerHTML=lesson.qs.map((q,i)=>`<div class="panel"><b>${i+1}. ${q[0]}</b><div>${q.slice(1,4).map((a,j)=>`<label style="display:block;margin:10px 0"><input type="radio" name="lpq${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${a}</label>`).join('')}</div></div>`).join('');document.getElementById('lpPracticeResult').textContent='';document.getElementById('lpMock').innerHTML='';document.getElementById('lpSubmit').style.display='none';document.getElementById('lpMockResult').textContent='';}
+function checkLPPractice(){let qs=lpCurrent.lesson.qs,score=0,done=0;qs.forEach((q,i)=>{let a=document.querySelector(`input[name="lpq${i}"]:checked`);if(a){done++;if(+a.value===q[4])score++;}});document.getElementById('lpPracticeResult').textContent=`Hasil latihan: ${score}/${qs.length}. Terjawab ${done}/${qs.length}. ${score===qs.length?'Bagus sekali!':'Pelajari kembali materi lalu coba lagi.'}`;}
+function startLPMock(){
+ if(lpMockTimer)clearInterval(lpMockTimer);
+ const lang=lpCurrent.lang,level=lpCurrent.level,track=+document.getElementById('lpTrack').value;
+ const cfg=lpExamConfig(lang,level,track,document.getElementById('lpMockMode').value);
+ let base=lpCurrent.lesson.qs;
+ // Create a varied practice bank from the lesson's question patterns and shuffle it;
+ // it never claims to be an official or copyrighted exam question bank.
+ let bank=lpBuildQuestionBank(base,cfg.count,lang,level);
+ lpMockData=bank;lpMockSecs=cfg.seconds;
+ document.getElementById('lpMockResult').textContent='';document.getElementById('lpSubmit').style.display='inline-block';
+ document.getElementById('lpMockCount').textContent=cfg.count+' soal · '+cfg.labelTime;
+ document.getElementById('lpMock').innerHTML=lpMockData.map((q,i)=>`<div class="panel"><b>${i+1}. ${q[0]}</b>${q.slice(1,4).map((a,j)=>`<label style="display:block;margin:10px 0"><input type="radio" name="lpm${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${a}</label>`).join('')}</div>`).join('');
+ document.getElementById('lpTimer').textContent=cfg.labelTime;
+ document.getElementById('lpMockResult').textContent='Ujian sedang berlangsung. Jawaban dapat diubah sebelum dikumpulkan. Waktu akan mengumpulkan otomatis.';
+ lpMockTimer=setInterval(()=>{lpMockSecs--;document.getElementById('lpTimer').textContent=String(Math.floor(lpMockSecs/60)).padStart(2,'0')+':'+String(lpMockSecs%60).padStart(2,'0');if(lpMockSecs<=0)finishLPMock(true);},1000);
+}
+function lpExamConfig(lang,level,track,mode){
+ let count=30,mins=45,desc='30 soal · 45 menit';
+ if(mode==='short'){count=20;mins=25;desc='20 soal · 25 menit';}
+ else if(lang==='chinese'){const n=[40,60,80,100,100,100][level-1]||100;const m=[40,55,90,105,125,140][level-1]||140;count=n;mins=m;desc=n+' soal · '+m+' menit (format latihan HSK)';}
+ else if(lang==='korean'){if(level<=2){count=70;mins=100;desc='70 soal · 100 menit (TOPIK I: listening/reading versi latihan)';}else{count=104;mins=180;desc='104 soal · 180 menit (TOPIK II: listening/reading/writing versi latihan)';}}
+ else if(lang==='english'){if(track===1||track===2){count=40;mins=60;desc='40 soal reading · 60 menit (IELTS reading practice; listening/audio tidak disertakan)';}else if(track===3){count=40;mins=90;desc='40 soal campuran · 90 menit (TOEFL iBT practice ringkas; bukan format resmi penuh)';}else{count=30;mins=45;desc='30 soal · 45 menit (CEFR placement practice)';}}
+ else if(lang==='german'){count=30;mins=60;desc='30 soal · 60 menit (model latihan CEFR; ujian resmi berbeda menurut penyelenggara)';}
+ else if(lang==='arabic'){count=40;mins=60;desc='40 soal · 60 menit (simulasi proficiency Arab ICA LINGO)';}
+ return {count,seconds:mins*60,labelTime:String(mins).padStart(2,'0')+':00',desc};
+}
+function lpBuildQuestionBank(base,count,lang,level){
+ const bank=[];let round=0;
+ while(bank.length<count){for(let i=0;i<base.length&&bank.length<count;i++){
+  const q=base[i].slice();
+  if(round>0){const prompts=['Pilih jawaban paling tepat: ','Perhatikan ungkapan berikut. ','Dalam konteks materi level ini, ','Uji pemahaman kosakata/tata bahasa: ','Manakah arti atau bentuk yang benar? '];q[0]=prompts[(round+i)%prompts.length]+q[0];}
+  // rotate distractor order to create a fresh form while preserving the answer key
+  const opts=q.slice(1,4),correct=q[4],shift=(round+i)%3;
+  const rotated=[opts[(0+shift)%3],opts[(1+shift)%3],opts[(2+shift)%3]];q[4]=rotated.indexOf(opts[correct]);q.splice(1,3,...rotated);bank.push(q);
+ }round++;}
+ return bank;
+}
+function finishLPMock(auto){if(!lpMockData.length)return;if(lpMockTimer)clearInterval(lpMockTimer);let score=0,answered=0;lpMockData.forEach((q,i)=>{let a=document.querySelector(`input[name="lpm${i}"]:checked`);if(a){answered++;if(+a.value===q[4])score++;}});let pct=Math.round(score/lpMockData.length*100);document.getElementById('lpMockResult').textContent=`Simulasi selesai: ${score}/${lpMockData.length} benar (${pct}%). Terjawab ${answered}/${lpMockData.length}. ${auto?'Waktu habis dan jawaban dikumpulkan otomatis.':''} ${pct>=80?'Hasil bagus, lanjutkan ke level berikutnya.':pct>=60?'Cukup baik, ulangi bagian yang masih salah.':'Perlu mengulang modul dan berlatih lagi.'} Soal ini latihan ICA LINGO, bukan nilai resmi sertifikasi.`;document.getElementById('lpSubmit').style.display='none';lpMockData=[];}
+
+// Jalur sertifikasi dan kurikulum bertingkat untuk setiap akademi.
+const lpTracks={
+ chinese:{track:'HSK',levels:['HSK 1 · Pemula','HSK 2 · Dasar','HSK 3 · Dasar menengah','HSK 4 · Menengah','HSK 5 · Lanjut','HSK 6 · Mahir'],topics:['Pinyin, nada, salam, angka, kosakata inti','Rutinitas, waktu, keluarga, kalimat sederhana','Percakapan sehari-hari, pengalaman, pola kalimat','Teks dan dialog lebih panjang, opini sederhana','Membaca artikel, menyampaikan pendapat, kosakata luas','Pemahaman teks autentik, nuansa, ekspresi kompleks'],exam:'HSK'},
+ korean:{track:'TOPIK',levels:['TOPIK I · Level 1','TOPIK I · Level 2','TOPIK II · Level 3','TOPIK II · Level 4','TOPIK II · Level 5','TOPIK II · Level 6'],topics:['Hangul, salam, perkenalan, angka dasar','Kegiatan harian, tempat, waktu, kebutuhan dasar','Pengalaman, rencana, komunikasi sosial sederhana','Teks umum, alasan, opini dan situasi formal','Berita, esai, ekspresi abstrak dan formal','Bahasa akademik/profesional, nuansa dan argumen kompleks'],exam:'TOPIK'},
+ german:{track:'CEFR Deutsch',levels:['A1 · Anfänger','A2 · Grundstufe','B1 · Mittelstufe','B2 · Selbstständige Sprachverwendung','C1 · Fortgeschritten','C2 · Kompetent'],topics:['Salam, identitas, angka, frasa kebutuhan dasar','Rutinitas, belanja, perjalanan, kalimat lampau sederhana','Pengalaman, rencana, surat/email, percakapan mandiri','Argumen, teks panjang, tata bahasa kompleks, opini','Teks akademik/profesional, nuansa, presentasi terstruktur','Pemahaman hampir semua teks, gaya, idiom, ekspresi presisi'],exam:'CEFR Deutsch'},
+ english:{track:'CEFR / IELTS / TOEFL',levels:['A1 · Beginner','A2 · Elementary','B1 · Intermediate','B2 · Upper-intermediate','C1 · Advanced','C2 · Proficient'],topics:['Introductions, basic questions, everyday vocabulary','Daily routines, past/future, travel and simple messages','Experiences, opinions, connected speech and paragraphs','Academic/work discussion, complex texts, argumentation','Academic listening/reading, essays, presentations, nuance','Flexible precise communication, idioms, complex source texts'],exam:'CEFR'},
+ arabic:{track:'Arabic Proficiency · MSA',levels:['A1 · مبتدئ','A2 · أساسي','B1 · متوسط','B2 · فوق المتوسط','C1 · متقدم','C2 · متمكن'],topics:['Huruf, harakat, salam, identitas dan kosakata dasar','Rutinitas, keluarga, tempat, kalimat sederhana','Membaca teks pendek, pengalaman dan percakapan','Opini, teks berita sederhana, struktur lebih kompleks','Teks formal, akademik, retorika dan pemahaman mendalam','Nuansa bahasa, teks autentik, argumentasi dan gaya'],exam:'Arabic proficiency practice'},
+};
+const lpExamTrack=document.getElementById('lpTrack');
+function lpSetupTrack(){let lang=document.getElementById('lpLanguage').value,meta=lpTracks[lang],oldLevel=document.getElementById('lpLevel').value,oldTrack=document.getElementById('lpTrack').value;lpExamTrack.innerHTML='';let opts=lang==='english'?['CEFR placement','IELTS Academic practice','IELTS General Training practice','TOEFL iBT practice']:lang==='arabic'?['Arabic MSA · CEFR-style','Arabic reading & grammar','Arabic conversation practice']: [meta.track+' · latihan'];opts.forEach((x,i)=>{let o=document.createElement('option');o.value=i;o.textContent=x;lpExamTrack.appendChild(o);});let sel=document.getElementById('lpLevel');sel.innerHTML='';meta.levels.forEach((x,i)=>{let o=document.createElement('option');o.value=i+1;o.textContent=x;sel.appendChild(o);});if([...sel.options].some(o=>o.value===oldLevel))sel.value=oldLevel;if([...lpExamTrack.options].some(o=>o.value===oldTrack))lpExamTrack.value=oldTrack;}
+const lpOriginalRender=renderLanguagePractice;
+renderLanguagePractice=function(){lpSetupTrack();let lang=document.getElementById('lpLanguage').value,level=+document.getElementById('lpLevel').value,meta=lpTracks[lang],actualLevel=level;document.getElementById('lpLevel').value=((level-1)%lpContent[lang].levels.length)+1;lpOriginalRender();document.getElementById('lpLevel').value=actualLevel;lpCurrent.level=actualLevel;let lesson=lpCurrent.lesson,topics=meta.topics[level-1],track=lpExamTrack.options[lpExamTrack.selectedIndex].text;document.getElementById('lpPath').textContent=meta.track+' · '+meta.levels[level-1]+' · '+track;document.getElementById('lpLesson').innerHTML=`<div class="panel"><span class="pill">${meta.track} · ${meta.levels[level-1]}</span><h2>Modul ${level}: ${topics}</h2><p style="line-height:1.8">${lesson.body}</p><h3>Fokus modul</h3><p>${topics}</p><h3>Target kompetensi</h3><ul><li>Menguasai kosakata dan pola bahasa pada tahap ini.</li><li>Meningkatkan pemahaman bacaan dan penggunaan bahasa dalam konteks.</li><li>Berlatih menjawab soal sesuai jalur ujian yang dipilih.</li></ul><p><b>Catatan:</b> Materi ini merupakan kurikulum belajar ICA LINGO yang disusun bertahap. Bukan salinan lengkap buku resmi atau bank soal resmi HSK/TOPIK/IELTS/TOEFL.</p></div>`;const cfg=lpExamConfig(lang,level,+lpExamTrack.value,'full');document.getElementById('lpMockInfo').textContent=track+' · '+meta.levels[level-1]+'. '+cfg.desc+'. Mode latihan ICA LINGO dengan timer, pengumpulan otomatis, dan skor per jawaban. Struktur merupakan pendekatan latihan, bukan salinan ujian resmi; beberapa bagian audio, speaking, atau writing interaktif tidak tersedia.';document.getElementById('lpMockCount').textContent=cfg.count+' soal · '+cfg.labelTime;};
+
+
+const scriptTableData={
+korean:{title:'Hangul · Konsonan dasar',intro:'Hangul menyusun konsonan dan vokal dalam blok suku kata. Bunyi romanisasi adalah panduan awal dan bisa berubah sesuai posisi.',tables:[['Huruf','Romanisasi awal','Contoh'],['ㄱ','g/k','가 ga'],['ㄴ','n','나 na'],['ㄷ','d/t','다 da'],['ㄹ','r/l','라 ra'],['ㅁ','m','마 ma'],['ㅂ','b/p','바 ba'],['ㅅ','s','사 sa'],['ㅇ','ng / senyap awal','아 a'],['ㅈ','j','자 ja'],['ㅊ','ch','차 cha'],['ㅋ','k aspirasi','카 ka'],['ㅌ','t aspirasi','타 ta'],['ㅍ','p aspirasi','파 pa'],['ㅎ','h','하 ha']],extra:'Vokal dasar: ㅏ a · ㅓ eo · ㅗ o · ㅜ u · ㅡ eu · ㅣ i · ㅐ ae · ㅔ e. Contoh blok: 한글 = han-geul, 한국 = han-guk.'},
+chinese:{title:'Mandarin · Pinyin, nada, dan Hanzi awal',intro:'Pinyin memakai alfabet Latin untuk menunjukkan bunyi. Tanda nada penting karena bunyi yang sama dengan nada berbeda dapat memiliki makna berbeda.',tables:[['Pinyin','Nada','Contoh Hanzi','Arti'],['mā','1 · tinggi datar','妈','ibu'],['má','2 · naik','麻','rami / hemp'],['mǎ','3 · turun-naik','马','kuda'],['mà','4 · turun tegas','骂','memarahi'],['ma','netral · ringan','吗','partikel tanya']],extra:'Hanzi dasar: 人 rén = orang · 口 kǒu = mulut · 日 rì = matahari/hari · 月 yuè = bulan · 山 shān = gunung · 水 shuǐ = air · 火 huǒ = api · 木 mù = pohon. Contoh: 你好 nǐ hǎo = halo; 谢谢 xièxie = terima kasih.'},
+english:{title:'English · Alphabet A–Z',intro:'Bahasa Inggris memakai 26 huruf Latin. Nama huruf tidak selalu sama dengan bunyi huruf di dalam kata.',tables:[['Huruf','Nama huruf (panduan)','Contoh'],['A a','ei','apple'],['B b','bi','book'],['C c','si','cat / city'],['D d','di','dog'],['E e','i','egg'],['F f','ef','fish'],['G g','ji','go / giant'],['H h','eich','hat'],['I i','ai','ink'],['J j','jei','jam'],['K k','kei','kite'],['L l','el','leg'],['M m','em','man'],['N n','en','net'],['O o','ou','orange'],['P p','pi','pen'],['Q q','kyu','queen'],['R r','ar','red'],['S s','es','sun'],['T t','ti','top'],['U u','yu','up'],['V v','vi','van'],['W w','dabel-yu','water'],['X x','eks','box'],['Y y','wai','yes'],['Z z','zi / zed','zoo']],extra:'Catatan: bunyi vokal dan huruf tertentu dapat berubah menurut aksen (misalnya British dan American English).'},
+german:{title:'Deutsch · Alphabet, Umlaut, dan ß',intro:'Bahasa Jerman memakai 26 huruf Latin, ditambah karakter khusus Ä, Ö, Ü dan ß. Panduan bunyi di bawah bersifat pendekatan.',tables:[['Huruf','Panduan bunyi','Contoh'],['A a','a','Apfel'],['B b','b','Buch'],['C c','ts/k (tergantung kata)','Café / Computer'],['D d','d','Danke'],['E e','e','Esel'],['F f','f','Fisch'],['G g','g','gut'],['H h','h; sering melemah di akhir','Haus'],['I i','i','ich'],['J j','y','ja'],['K k','k','Kind'],['L l','l','Liebe'],['M m','m','Mutter'],['N n','n','Name'],['O o','o','Oma'],['P p','p','Papa'],['Q q','kv (umumnya qu)','Quelle'],['R r','r (bervariasi)','rot'],['S s','z di awal sebelum vokal; s/ʃ dalam konteks lain','Sonne / Haus'],['T t','t','Tag'],['U u','u','Uhr'],['V v','sering f pada kata asli','Vater'],['W w','v','Wasser'],['X x','ks','Taxi'],['Y y','ü/i (kata serapan)','Yoga'],['Z z','ts','Zeit'],['Ä ä','e terbuka','Mädchen'],['Ö ö','ö (bibir membulat)','schön'],['Ü ü','ü (bibir membulat)','Tür'],['ß','s panjang / ss','Straße']],extra:'Contoh kata: Grüße = salam · schön = indah · Straße = jalan. Umlaut mengubah bunyi dan kadang makna kata.'},
+arabic:{title:'العربية · Huruf Hijaiyah',intro:'Bahasa Arab ditulis dari kanan ke kiri. Banyak huruf berubah bentuk sesuai posisi dan sebagian huruf tidak menyambung ke huruf sesudahnya.',tables:[['Huruf terpisah','Nama','Bunyi panduan'],['ا','Alif','ā / a atau pembawa vokal'],['ب','Bā','b'],['ت','Tā','t'],['ث','Thā','th'],['ج','Jīm','j'],['ح','Ḥā','h tegas dari tenggorokan'],['خ','Khā','kh'],['د','Dāl','d'],['ذ','Dhāl','dh'],['ر','Rā','r'],['ز','Zāy','z'],['س','Sīn','s'],['ش','Shīn','sy/sh'],['ص','Ṣād','s tebal'],['ض','Ḍād','d tebal'],['ط','Ṭā','t tebal'],['ظ','Ẓā','z tebal'],['ع','‘Ayn','bunyi tenggorokan'],['غ','Ghayn','gh'],['ف','Fā','f'],['ق','Qāf','q'],['ك','Kāf','k'],['ل','Lām','l'],['م','Mīm','m'],['ن','Nūn','n'],['ه','Hā','h'],['و','Wāw','w/u/ū'],['ي','Yā','y/i/ī']],extra:'Harakat: َ fatḥah = a · ِ kasrah = i · ُ ḍammah = u · ْ sukun = tanpa vokal · ّ tasydid = konsonan rangkap. Contoh: بَ ba · بِ bi · بُ bu. Bentuk sambung contoh ب: بـ (awal) ـبـ (tengah) ـب (akhir).'},
+japanese:{title:'日本語 · Kana & Kanji',intro:'Bahasa Jepang memakai Hiragana untuk unsur tata bahasa dan kata asli, Katakana untuk kata serapan/penekanan, serta Kanji untuk banyak akar kata dan makna.',tables:[['Sistem','Contoh','Kegunaan'],['Hiragana','あ い う え お','Bunyi dasar dan unsur tata bahasa'],['Katakana','ア イ ウ エ オ','Kata serapan dan penekanan'],['Kanji','日 月 人 山 水','Karakter bermakna; bacaan bergantung konteks']],extra:'Contoh: あ (a) · ア (a) · 日 (ひ hi / にち nichi) = matahari/hari. Tabel lengkap Hiragana, Katakana, dan latihan Kanji tersedia di Akademi Jepang. Klik menu Akademi Jepang untuk membukanya.'}
+};
+function renderScriptTable(){const lang=document.getElementById('scriptLang').value,d=scriptTableData[lang];let rows=d.tables.map((r,i)=>'<tr>'+r.map(c=>i===0?'<th>'+c+'</th>':'<td>'+c+'</td>').join('')+'</tr>').join('');document.getElementById('scriptTableContent').innerHTML='<h2>'+d.title+'</h2><p>'+d.intro+'</p><div class="table-wrap"><table class="data-table">'+rows+'</table></div><div class="panel"><h3>Catatan & contoh</h3><p>'+d.extra+'</p></div>';}
+
+</script>
+ <!-- ICA LINGO: LISTENING & WRITING ADD-ON -->
+<style>
+.lw-wrap{max-width:1000px;margin:20px auto;color:#30284b}
+.lw-card{background:#fff;border:1px solid #eee3f7;border-radius:20px;padding:24px;margin:18px 0;box-shadow:0 5px 20px #44246608}
+.lw-card h2,.lw-card h3{color:#7357d8}
+.lw-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:15px 0}
+.lw-wrap select,.lw-wrap textarea,.lw-wrap input{border:1px solid #ded4ee;border-radius:12px;padding:12px;font-size:16px;width:100%;max-width:100%;box-sizing:border-box}
+.lw-wrap textarea{min-height:180px;resize:vertical;line-height:1.7}
+.lw-btn{background:#7357d8;color:white;border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer}
+.lw-btn.alt{background:#f1eaff;color:#7357d8}
+.lw-result{padding:12px;background:#f8f4ff;border-radius:12px;margin-top:12px}
+.lw-text{font-size:24px;line-height:1.8;font-weight:700}
+.lw-small{color:#756d86;font-size:14px}
+.lw-nav{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.lw-nav button{border:0;border-radius:12px;padding:12px 16px;background:#f1eaff;color:#7357d8;font-weight:800;cursor:pointer}
+.lw-nav button.active{background:#7357d8;color:#fff}
+.lw-page{display:none}
+.lw-page.active{display:block}
+@media(max-width:600px){.lw-card{padding:17px}.lw-text{font-size:20px}}
+</style>
+
+<section class="page" id="languageListeningWriting">
+<div class="lw-wrap">
+<h1>🎧 Listening & ✍️ Writing Academy</h1>
+<p>Latihan mendengarkan dan menulis untuk bahasa Korea, Mandarin, Inggris, Jerman, dan Arab.</p>
+
+<div class="lw-card">
+<label><b>Pilih Bahasa</b></label>
+<select id="lwLanguage" onchange="lwLoad()">
+<option value="korean">🇰🇷 Korea</option>
+<option value="chinese">🇨🇳 Mandarin</option>
+<option value="english">🇬🇧 Inggris</option>
+<option value="german">🇩🇪 Jerman</option>
+<option value="arabic">🇸🇦 Arab</option>
+</select>
+
+<label style="display:block;margin-top:15px"><b>Pilih Level</b></label>
+<select id="lwLevel" onchange="lwLoad()">
+<option value="1">Level 1 — Pemula</option>
+<option value="2">Level 2 — Dasar</option>
+<option value="3">Level 3 — Menengah</option>
+</select>
+</div>
+
+<div class="lw-nav">
+<button class="active" onclick="lwShow('listen',this)">🎧 Listening</button>
+<button onclick="lwShow('write',this)">✍️ Writing</button>
+</div>
+
+<div id="lw-listen" class="lw-page active">
+<div class="lw-card">
+<h2>🎧 Listening Practice</h2>
+<p>Tekan tombol audio, dengarkan kalimat, lalu jawab pertanyaan.</p>
+
+<div class="lw-text" id="lwAudioText"></div>
+
+<div class="lw-row">
+<button class="lw-btn" onclick="lwSpeak(1)">▶ Dengarkan</button>
+<button class="lw-btn alt" onclick="lwSpeak(.7)">🐢 Audio Lambat</button>
+<button class="lw-btn alt" onclick="lwToggleTranscript()">📖 Lihat Transkrip</button>
+</div>
+
+<div id="lwTranscript" style="display:none" class="lw-result"></div>
+
+<h3 id="lwQuestion"></h3>
+<div id="lwOptions"></div>
+<button class="lw-btn" onclick="lwCheckListen()">Periksa Jawaban</button>
+<div id="lwListenResult" class="lw-result"></div>
+
+<div class="lw-row">
+<button class="lw-btn alt" onclick="lwNext()">Soal Berikutnya →</button>
+</div>
+</div>
+</div>
+
+<div id="lw-write" class="lw-page">
+<div class="lw-card">
+<h2>✍️ Writing Practice</h2>
+<p id="lwWritingPrompt"></p>
+<p class="lw-small">Tulis jawabanmu menggunakan bahasa yang sedang dipelajari.</p>
+
+<textarea id="lwAnswer" placeholder="Mulai menulis jawabanmu di sini..."></textarea>
+
+<div class="lw-row">
+<button class="lw-btn" onclick="lwCheckWriting()">Periksa Panjang Tulisan</button>
+<button class="lw-btn alt" onclick="lwShowExample()">Lihat Contoh Jawaban</button>
+<button class="lw-btn alt" onclick="lwClearWriting()">Hapus</button>
+</div>
+
+<div id="lwWritingResult" class="lw-result"></div>
+<div id="lwExample" class="lw-result" style="display:none"></div>
+</div>
+</div>
+
+</div>
+</section>
+
+<script>
+const lwData={
+korean:[
+{
+text:"안녕하세요. 제 이름은 민수입니다. 저는 학생입니다.",
+question:"Siapa nama orang dalam audio?",
+options:["민수","지훈","영희"],
+answer:0,
+translation:"Halo. Nama saya Minsu. Saya seorang pelajar.",
+prompt:"Perkenalkan dirimu dalam bahasa Korea.",
+example:"안녕하세요. 제 이름은 안나입니다. 저는 학생입니다."
+},
+{
+text:"저는 매일 학교에 갑니다. 학교에서 한국어를 공부합니다.",
+question:"Apa yang dia pelajari di sekolah?",
+options:["영어","한국어","일본어"],
+answer:1,
+translation:"Saya pergi ke sekolah setiap hari. Saya belajar bahasa Korea di sekolah.",
+prompt:"Tuliskan kegiatan sehari-harimu dalam bahasa Korea.",
+example:"저는 매일 공부합니다. 그리고 책을 읽습니다."
+},
+{
+text:"오늘은 일요일입니다. 저는 집에서 책을 읽고 음악을 듣습니다.",
+question:"Hari apa dalam audio?",
+options:["월요일","금요일","일요일"],
+answer:2,
+translation:"Hari ini hari Minggu. Saya membaca buku dan mendengarkan musik di rumah.",
+prompt:"Ceritakan kegiatanmu saat hari libur.",
+example:"일요일에 저는 집에서 쉽니다. 그리고 영화를 봅니다."
+}
+],
+chinese:[
+{
+text:"你好！我叫小明。我是学生。",
+question:"Siapa nama orang dalam audio?",
+options:["小明","小红","大卫"],
+answer:0,
+translation:"Halo! Nama saya Xiao Ming. Saya seorang pelajar.",
+prompt:"Perkenalkan dirimu dalam bahasa Mandarin.",
+example:"你好！我叫安娜。我是学生。"
+},
+{
+text:"我每天去学校。我在学校学习中文。",
+question:"Bahasa apa yang dia pelajari?",
+options:["英语","中文","日语"],
+answer:1,
+translation:"Saya pergi ke sekolah setiap hari. Saya belajar bahasa Mandarin di sekolah.",
+prompt:"Tuliskan kegiatan sehari-harimu dalam bahasa Mandarin.",
+example:"我每天学习中文。我喜欢看书。"
+},
+{
+text:"今天是星期天。我在家看书，也听音乐。",
+question:"Hari apa dalam audio?",
+options:["星期一","星期五","星期天"],
+answer:2,
+translation:"Hari ini hari Minggu. Saya membaca buku dan mendengarkan musik di rumah.",
+prompt:"Ceritakan kegiatanmu pada hari libur.",
+example:"星期天我在家休息。我看电影。"
+}
+],
+english:[
+{
+text:"Hello. My name is Emma. I am a student. I live in Jakarta.",
+question:"Where does Emma live?",
+options:["London","Jakarta","Tokyo"],
+answer:1,
+translation:"Halo. Nama saya Emma. Saya seorang pelajar. Saya tinggal di Jakarta.",
+prompt:"Introduce yourself in English.",
+example:"Hello. My name is Anna. I am a student. I live in Indonesia."
+},
+{
+text:"I wake up at six. I have breakfast and go to work at seven.",
+question:"What time does the speaker wake up?",
+options:["Five o'clock","Six o'clock","Seven o'clock"],
+answer:1,
+translation:"Saya bangun pukul enam. Saya sarapan dan pergi bekerja pukul tujuh.",
+prompt:"Write about your daily routine in English.",
+example:"I wake up at six. I have breakfast. I study English every day."
+},
+{
+text:"On Sunday, I stay at home. I read books and watch movies with my family.",
+question:"What does the speaker do on Sunday?",
+options:["Goes to school","Works at the office","Reads books and watches movies"],
+answer:2,
+translation:"Pada hari Minggu, saya tinggal di rumah. Saya membaca buku dan menonton film bersama keluarga.",
+prompt:"Write about your activities on the weekend.",
+example:"On Sunday, I stay at home. I read books and spend time with my family."
+}
+],
+german:[
+{
+text:"Hallo! Ich heiße Anna. Ich bin Studentin. Ich wohne in Berlin.",
+question:"Wo wohnt Anna?",
+options:["Berlin","Hamburg","München"],
+answer:0,
+translation:"Halo! Nama saya Anna. Saya seorang mahasiswi. Saya tinggal di Berlin.",
+prompt:"Stelle dich auf Deutsch vor.",
+example:"Hallo! Ich heiße Lina. Ich bin Studentin. Ich wohne in Indonesien."
+},
+{
+text:"Ich stehe um sechs Uhr auf. Ich frühstücke und gehe zur Arbeit.",
+question:"Um wie viel Uhr steht die Person auf?",
+options:["Fünf Uhr","Sechs Uhr","Sieben Uhr"],
+answer:1,
+translation:"Saya bangun pukul enam. Saya sarapan dan pergi bekerja.",
+prompt:"Schreibe über deinen Tagesablauf.",
+example:"Ich stehe um sechs Uhr auf. Ich lerne Deutsch und lese ein Buch."
+},
+{
+text:"Am Sonntag bleibe ich zu Hause. Ich lese Bücher und sehe Filme.",
+question:"Was macht die Person am Sonntag?",
+options:["Sie arbeitet","Sie liest Bücher und sieht Filme","Sie geht zur Schule"],
+answer:1,
+translation:"Pada hari Minggu saya tinggal di rumah. Saya membaca buku dan menonton film.",
+prompt:"Schreibe über dein Wochenende.",
+example:"Am Sonntag bleibe ich zu Hause. Ich lese und lerne Deutsch."
+}
+],
+arabic:[
+{
+text:"مَرْحَبًا. اِسْمِي أَمِين. أَنَا طَالِبٌ.",
+question:"Apa nama orang dalam audio?",
+options:["أمين","علي","حسن"],
+answer:0,
+translation:"Halo. Nama saya Amin. Saya seorang pelajar.",
+prompt:"اكتب تعريفًا بسيطًا عن نفسك باللغة العربية.",
+example:"مَرْحَبًا. اِسْمِي أَنَا. أَنَا طَالِبَةٌ."
+},
+{
+text:"أَذْهَبُ إِلَى الْمَدْرَسَةِ كُلَّ يَوْمٍ. أَدْرُسُ اللُّغَةَ الْعَرَبِيَّةَ.",
+question:"Apa yang dipelajari dalam audio?",
+options:["اللغة الإنجليزية","اللغة العربية","اللغة اليابانية"],
+answer:1,
+translation:"Saya pergi ke sekolah setiap hari. Saya belajar bahasa Arab.",
+prompt:"اكتب عن نشاطك اليومي باللغة العربية.",
+example:"أَدْرُسُ كُلَّ يَوْمٍ. أَقْرَأُ كِتَابًا."
+},
+{
+text:"الْيَوْمُ يَوْمُ الْأَحَدِ. أَنَا فِي الْبَيْتِ وَأَقْرَأُ كِتَابًا.",
+question:"Hari apa dalam audio?",
+options:["الاثنين","الجمعة","الأحد"],
+answer:2,
+translation:"Hari ini hari Minggu. Saya berada di rumah dan membaca buku.",
+prompt:"اكتب عن يوم العطلة باللغة العربية.",
+example:"فِي يَوْمِ الْعُطْلَةِ أَنَا فِي الْبَيْتِ. أَقْرَأُ وَأَرْتَاحُ."
+}
+]
+};
+
+let lwIndex=0;
+let lwCurrent=null;
+
+function lwLoad(){
+const lang=document.getElementById("lwLanguage").value;
+const level=+document.getElementById("lwLevel").value;
+lwIndex=(level-1)%lwData[lang].length;
+lwRender();
+}
+
+function lwRender(){
+const lang=document.getElementById("lwLanguage").value;
+lwCurrent=lwData[lang][lwIndex];
+
+document.getElementById("lwAudioText").textContent=lwCurrent.text;
+document.getElementById("lwQuestion").textContent=lwCurrent.question;
+document.getElementById("lwOptions").innerHTML=lwCurrent.options.map((o,i)=>
+`<label style="display:block;padding:10px;background:#f8f4ff;border-radius:10px;margin:8px 0">
+<input type="radio" name="lwAnswer" value="${i}"> ${o}
+</label>`).join("");
+
+document.getElementById("lwTranscript").style.display="none";
+document.getElementById("lwTranscript").textContent=lwCurrent.translation;
+document.getElementById("lwListenResult").textContent="";
+document.getElementById("lwWritingPrompt").textContent=lwCurrent.prompt;
+document.getElementById("lwWritingResult").textContent="";
+document.getElementById("lwExample").style.display="none";
+}
+
+function lwSpeak(speed){
+if(!("speechSynthesis" in window)){
+alert("Browser ini belum mendukung audio pelafalan.");
+return;
+}
+speechSynthesis.cancel();
+const lang=document.getElementById("lwLanguage").value;
+const voices={
+korean:"ko-KR",
+chinese:"zh-CN",
+english:"en-US",
+german:"de-DE",
+arabic:"ar-SA"
+};
+const utterance=new SpeechSynthesisUtterance(lwCurrent.text);
+utterance.lang=voices[lang];
+utterance.rate=speed;
+utterance.pitch=1;
+speechSynthesis.speak(utterance);
+}
+
+function lwToggleTranscript(){
+const el=document.getElementById("lwTranscript");
+el.style.display=el.style.display==="none"?"block":"none";
+}
+
+function lwCheckListen(){
+const answer=document.querySelector('input[name="lwAnswer"]:checked');
+if(!answer){
+document.getElementById("lwListenResult").textContent="Pilih jawaban terlebih dahulu.";
+return;
+}
+const correct=+answer.value===lwCurrent.answer;
+document.getElementById("lwListenResult").textContent=
+correct?"Benar! 🎉 "+lwCurrent.translation:"Belum tepat. Coba dengarkan lagi.";
+}
+
+function lwNext(){
+const lang=document.getElementById("lwLanguage").value;
+lwIndex=(lwIndex+1)%lwData[lang].length;
+lwRender();
+}
+
+function lwCheckWriting(){
+const text=document.getElementById("lwAnswer").value.trim();
+const words=text?text.split(/\s+/).length:0;
+document.getElementById("lwWritingResult").textContent=
+"Jumlah karakter: "+text.length+" | Perkiraan kata: "+words+
+". Periksa kembali ejaan, struktur kalimat, dan tanda baca.";
+}
+
+function lwShowExample(){
+document.getElementById("lwExample").style.display="block";
+document.getElementById("lwExample").textContent="Contoh jawaban: "+lwCurrent.example;
+}
+
+function lwClearWriting(){
+document.getElementById("lwAnswer").value="";
+document.getElementById("lwWritingResult").textContent="";
+document.getElementById("lwExample").style.display="none";
+}
+
+function lwShow(page,button){
+document.querySelectorAll(".lw-page").forEach(p=>p.classList.remove("active"));
+document.getElementById("lw-"+page).classList.add("active");
+document.querySelectorAll(".lw-nav button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+}
+
+lwLoad();
 </script>
 </body></html>
